@@ -65,7 +65,7 @@ jobs:
             rm "$f"
           done
           find dist/Clash -name '*_IP.ip.txt' | while read -r f; do
-            ./tools/mihomo convert-ruleset ip text "$f" "${f%.ip.txt}.mrs"
+            ./tools/mihomo convert-ruleset ipcidr text "$f" "${f%.ip.txt}.mrs"
             rm "$f"
           done
 

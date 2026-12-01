@@ -422,8 +422,10 @@ def write_client_files(category, name, rules, build_time, out_base="dist"):
         sb_rule_obj["domain_keyword"] = sb_keyword
     if sb_ip:
         sb_rule_obj["ip_cidr"] = sb_ip
-    if sb_asn:
-        sb_rule_obj["ip_asn"] = sb_asn
+    # 注意:sing-box Headless Rule 没有 ip_asn 字段 (sing-box 1.14.6 实测
+    # rule-set compile 报 unknown field "ip_asn"),ASN 只保留在 Clash
+    # yaml / Loon / Shadowrocket / QuantumultX 的 IP-ASN 规则里,不写进
+    # Singbox JSON,否则 .srs 编译步会失败.
     if not sb_rule_obj:
         sb_rule_obj["domain"] = ["invalid.example.com"]
 
