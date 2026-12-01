@@ -132,7 +132,7 @@ AGGREGATED_GROUPS = [
 
 # 熔断校验阈值（低于此数量判定为上游拉取异常，直接终止并拒绝覆盖线上 release 分支）
 MIN_THRESHOLDS = {
-    "Advertising": 3000,
+    "Advertising": 1000,
     "Global": 5000,
     "China": 5000,
     "Google": 50,
@@ -182,14 +182,19 @@ class V2FlyParser:
                 # 递归展开 include: 指令
                 if rule_expr.startswith("include:"):
                     inc_target = rule_expr[len("include:"):]
-                    if req_attr and "@" not in inc_target:
-                        if req_attr in attrs:
-                            results.update(self.resolve(inc_target, visited.copy()))
-                        else:
-                            results.update(self.resolve(f"{inc_target}@{req_attr}", visited.copy()))
+                    # include 行自带的 @attr（如 include:microsoft @ads）是过滤条件，
+                    # 必须透传给目标文件；否则会把整个厂商文件全量并入。
+                    # 调用方 req_attr 与 include 行 attr 同时存在时取 include 行的
+                    # （它是更具体的限定）；只有 include 行无 attr 时才用 req_attr。
+                    if "@" in inc_target:
+                        results.update(self.resolve(inc_target, visited.copy()))
+                    elif attrs:
+                        inc_attr = sorted(attrs)[0]
+                        results.update(self.resolve(f"{inc_target}@{inc_attr}", visited.copy()))
+                    elif req_attr:
+                        results.update(self.resolve(f"{inc_target}@{req_attr}", visited.copy()))
                     else:
-                        if not req_attr or req_attr in attrs:
-                            results.update(self.resolve(inc_target, visited.copy()))
+                        results.update(self.resolve(inc_target, visited.copy()))
                     continue
 
                 # 若调用方指定了 @attr 过滤，仅保留含该属性的规则
