@@ -150,19 +150,46 @@ class V2FlyParser:
         self.data_dir = data_dir
         self.cache = {}
 
+    @staticmethod
+    def _attr_to_filter(attr):
+        """单个 @attr token 转为 (must, ban)：@X 要求含 X；@-X 要求不含 X。
+
+        v2fly 生成器（domain-list-community/main.go parseInclusion）语义：
+        include 行 `@attr1 @-attr2` = 只要含 @attr1 且不含 @attr2 的规则。
+        注意 @!cn 是字面属性名 "!cn"（如 espressif.com @!cn），不是"排除 @cn"。
+        """
+        attr = attr.lower()
+        if attr.startswith("-"):
+            return frozenset(), frozenset({attr[1:]})
+        return frozenset({attr}), frozenset()
+
+    @staticmethod
+    def _match_attrs(attrs, musts, bans):
+        """v2fly 生成器 isMatchAttrFilters 语义：无属性的规则仅在 musts 为空时保留；
+        有属性的规则须含全部 must 且不含任何 ban。"""
+        if not attrs:
+            return not musts
+        return musts <= attrs and not (bans & attrs)
+
     def resolve(self, spec, visited=None):
         if visited is None:
             visited = set()
-        if spec in self.cache:
-            return self.cache[spec]
-        if spec in visited:
-            return set()
-        visited.add(spec)
-
         if "@" in spec:
             filename, req_attr = spec.split("@", 1)
+            musts, bans = self._attr_to_filter(req_attr)
         else:
-            filename, req_attr = spec, None
+            filename, musts, bans = spec, frozenset(), frozenset()
+        return self._resolve(filename, musts, bans, visited)
+
+    def _resolve(self, filename, musts, bans, visited=None):
+        if visited is None:
+            visited = set()
+        key = (filename, musts, bans)
+        if key in self.cache:
+            return self.cache[key]
+        if key in visited:
+            return set()
+        visited.add(key)
 
         filepath = os.path.join(self.data_dir, filename)
         if not os.path.exists(filepath):
@@ -177,28 +204,34 @@ class V2FlyParser:
 
                 tokens = line.split()
                 rule_expr = tokens[0]
-                attrs = {t[1:] for t in tokens[1:] if t.startswith("@")}
+                attrs = {t[1:].lower() for t in tokens[1:] if t.startswith("@")}
 
-                # 递归展开 include: 指令
+                # 递归展开 include: 指令。include 行自身的 @attr / @-attr 与
+                # 调用方过滤条件按 AND 累积（v2fly 生成器逐层过滤语义）；多 attr
+                # 不再只取 sorted(attrs)[0]，全部生效。
                 if rule_expr.startswith("include:"):
                     inc_target = rule_expr[len("include:"):]
-                    # include 行自带的 @attr（如 include:microsoft @ads）是过滤条件，
-                    # 必须透传给目标文件；否则会把整个厂商文件全量并入。
-                    # 调用方 req_attr 与 include 行 attr 同时存在时取 include 行的
-                    # （它是更具体的限定）；只有 include 行无 attr 时才用 req_attr。
+                    inc_musts, inc_bans = set(musts), set(bans)
                     if "@" in inc_target:
-                        results.update(self.resolve(inc_target, visited.copy()))
-                    elif attrs:
-                        inc_attr = sorted(attrs)[0]
-                        results.update(self.resolve(f"{inc_target}@{inc_attr}", visited.copy()))
-                    elif req_attr:
-                        results.update(self.resolve(f"{inc_target}@{req_attr}", visited.copy()))
-                    else:
-                        results.update(self.resolve(inc_target, visited.copy()))
+                        # 附着式 include:file@attr（v2fly 数据里实际不存在，兼容处理）
+                        inc_target, inc_attr = inc_target.split("@", 1)
+                        m, b = self._attr_to_filter(inc_attr)
+                        inc_musts |= m
+                        inc_bans |= b
+                    for t in tokens[1:]:
+                        if t.startswith("@"):
+                            m, b = self._attr_to_filter(t[1:])
+                            inc_musts |= m
+                            inc_bans |= b
+                    results.update(
+                        self._resolve(inc_target, frozenset(inc_musts), frozenset(inc_bans), visited.copy())
+                    )
                     continue
 
-                # 若调用方指定了 @attr 过滤，仅保留含该属性的规则
-                if req_attr and req_attr not in attrs:
+                # 按累积的 must/ban 过滤当前规则（@-!cn 这类 ban 以前会被
+                # 当成 must "-!cn"，导致整文件返回空集，如 geolocation-cn
+                # 里 21 个 @-!cn include 全部失效）
+                if not self._match_attrs(attrs, musts, bans):
                     continue
 
                 if rule_expr.startswith("full:"):
@@ -213,7 +246,7 @@ class V2FlyParser:
                 else:
                     results.add(("DOMAIN-SUFFIX", rule_expr.lower()))
 
-        self.cache[spec] = results
+        self.cache[key] = results
         return results
 
 
@@ -355,7 +388,10 @@ def write_client_files(category, name, rules, build_time, out_base="dist"):
         elif r_type == "IP-ASN":
             clash_lines.append(f"  - 'IP-ASN,{val},no-resolve'")
             surge_lines.append(f"IP-ASN,{val},no-resolve")
-            qx_lines.append(f"IP-ASN,{val}")
+            # QX 支持 IP-ASN（blackmatrix7 文档：IP-ASN,AS15169,Policy），不删除；
+            # 仅按 QX 文档格式补 AS 前缀（裸数字在 QX 侧未确认是否可识别）
+            asn_val = val if val.upper().startswith("AS") else f"AS{val}"
+            qx_lines.append(f"IP-ASN,{asn_val}")
             try:
                 sb_asn.append(int(val))
             except ValueError:
@@ -535,6 +571,13 @@ def main():
         for m in members:
             merged |= atomic_rules.get(m, set())
         merged |= custom_agg[group_name]
+        if group_name == "Apple":
+            # v2fly 的 apple 文件 include:apple-tvplus / apple-news 两个外区媒体文件，
+            # 必须从 Apple 组剥离，否则 TV+/News 走直连、轮不到 GlobalMedia。
+            # 注意：此为集合级精确剥离；Apple 组若含 DOMAIN-SUFFIX,apple.com 这类
+            # 宽泛后缀，运行时仍会按后缀覆盖 TV+/News 子域名（后缀覆盖问题需
+            # carve-out 感知剪枝另行处理，不在本行范围内）。
+            merged -= (atomic_rules.get("AppleTVPlus", set()) | atomic_rules.get("AppleNews", set()))
         if group_name == "Advertising":
             merged -= allow_list
         if group_name not in ("Lan", "China"):
