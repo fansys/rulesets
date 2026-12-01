@@ -1,0 +1,9 @@
+# 全局广告白名单 (最高豁免权)
+# 用法:每行一条规则,写在这里的域名/IP 将从 Advertising 聚合组中剔除,
+# 也不会被任何下游广告源重新加回来.
+# 格式与 .list 相同:
+#   DOMAIN-SUFFIX,example.com
+#   DOMAIN,sub.example.com
+#   IP-CIDR,203.0.113.0/24,no-resolve
+# 示例 (已注释,按需取消注释):
+# DOMAIN-SUFFIX,example.com

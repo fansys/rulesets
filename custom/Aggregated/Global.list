@@ -1,0 +1,6 @@
+# Global 聚合组补充
+# 用法:未被独立拆分的海外服务写在这里,会并入 Global 组 (优先级 13).
+# 注意:这里的规则仍受 protected_direct 约束 (Lan/China 保护盾优先).
+# 格式: DOMAIN-SUFFIX,example.com / IP-CIDR,203.0.113.0/24,no-resolve
+# 示例 (已注释,按需取消注释):
+# DOMAIN-SUFFIX,example.com

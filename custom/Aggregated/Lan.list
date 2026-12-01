@@ -1,0 +1,10 @@
+# Lan 聚合组补充 + 保护盾
+# 用法:内网 / 直连域名与网段写在这里,会并入 Lan 组 (优先级 1,最高保护,
+# 绝不被任何拦截或代理规则覆盖);同时进入 protected_direct,
+# 在生成第 3~13 组时被强制减去.
+# 格式:
+#   DOMAIN-SUFFIX,home.arpa
+#   DOMAIN-SUFFIX,lan
+#   IP-CIDR,192.168.0.0/16,no-resolve
+# 示例 (已注释,按需取消注释):
+# DOMAIN-SUFFIX,home.arpa

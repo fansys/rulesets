@@ -1,0 +1,89 @@
+name: Sync Rulesets
+
+on:
+  schedule:
+    # 每天 UTC 20:00 = 北京时间次日 04:00
+    - cron: '0 20 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'custom/**'
+      - 'scripts/**'
+      - '.github/workflows/sync.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Clone upstream v2fly
+        run: |
+          git clone --depth=1 https://github.com/v2fly/domain-list-community.git upstream/domain-list-community
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch mihomo and sing-box
+        run: |
+          set -e
+          mkdir -p tools
+          # mihomo: 取最新 release 里 linux-amd64 的 gz 包
+          MIHOMO_URL=$(curl -s https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); print([a['browser_download_url'] for a in d['assets'] if 'linux-amd64' in a['name'] and a['name'].endswith('.gz')][0])")
+          echo "mihomo: $MIHOMO_URL"
+          curl -sL "$MIHOMO_URL" -o tools/mihomo.gz
+          gzip -dc tools/mihomo.gz > tools/mihomo
+          chmod +x tools/mihomo
+          # sing-box: 取最新 release 里 linux-amd64 的 tar.gz 包
+          SINGBOX_URL=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); print([a['browser_download_url'] for a in d['assets'] if 'linux-amd64' in a['name'] and a['name'].endswith('.tar.gz')][0])")
+          echo "sing-box: $SINGBOX_URL"
+          curl -sL "$SINGBOX_URL" -o tools/sing-box.tar.gz
+          tar -xzf tools/sing-box.tar.gz -C tools
+          find tools -maxdepth 2 -name 'sing-box' -type f -exec chmod +x {} \;
+          SINGBOX_BIN=$(find tools -maxdepth 2 -name 'sing-box' -type f | head -n 1)
+          echo "SINGBOX_BIN=$SINGBOX_BIN" >> "$GITHUB_ENV"
+          ./tools/mihomo -v || true
+          "$SINGBOX_BIN" version || true
+
+      - name: Build rulesets
+        run: python scripts/build.py
+
+      - name: Compile Clash .mrs
+        run: |
+          set -e
+          find dist/Clash -name '*_Domain.domain.txt' | while read -r f; do
+            ./tools/mihomo convert-ruleset domain text "$f" "${f%.domain.txt}.mrs"
+            rm "$f"
+          done
+          find dist/Clash -name '*_IP.ip.txt' | while read -r f; do
+            ./tools/mihomo convert-ruleset ip text "$f" "${f%.ip.txt}.mrs"
+            rm "$f"
+          done
+
+      - name: Compile Singbox .srs
+        run: |
+          set -e
+          find dist/Singbox -name '*.json' | while read -r f; do
+            "$SINGBOX_BIN" rule-set compile --output "${f%.json}.srs" "$f"
+          done
+
+      - name: Publish to release branch
+        run: |
+          set -e
+          cd dist
+          git init -b release
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: sync rulesets $(date -u +%Y-%m-%dT%H:%M:%SZ)" || exit 0
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin release

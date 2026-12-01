@@ -1,0 +1,9 @@
+# China 聚合组补充 + 保护盾
+# 用法:写在这里的规则会并入 China 组;同时进入 protected_direct,
+# 在生成第 3~13 组 (Advertising / Global 等) 时被强制减去,
+# 例如自建的 Cloudflare 站点写在这里,就不会被误判走代理/被广告拦截.
+# 格式:
+#   DOMAIN-SUFFIX,example.com
+#   IP-CIDR,203.0.113.0/24,no-resolve
+# 示例 (已注释,按需取消注释):
+# DOMAIN-SUFFIX,example.com
