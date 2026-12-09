@@ -36,17 +36,27 @@ jobs:
           set -e
           mkdir -p tools
           # mihomo: 取最新 release 里 linux-amd64 的 gz 包
-          MIHOMO_URL=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
-            | python3 -c "import json,sys; d=json.load(sys.stdin); print([a['browser_download_url'] for a in d['assets'] if 'linux-amd64' in a['name'] and a['name'].endswith('.gz')][0])")
+          # 注意：仅加 GITHUB_TOKEN 不够——2026-12-09 的 run 48344833090 日志证实
+          # Authorization 头已发送（日志里可见掩码），仍返回无 assets 的错误体。
+          # 根因是共享 runner 出口 IP 偶发触发 GitHub 次级限流（12-03、12-07、
+          # 12-09 三次失败，12-05/06/08/09 白天均成功），故此处加重试 + 打印 HTTP 状态。
+          curl -sS -f --retry 5 --retry-delay 20 --retry-all-errors \
+            -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
+            -o /tmp/mihomo.json -w "mihomo API HTTP %{http_code}\n" \
+            https://api.github.com/repos/MetaCubeX/mihomo/releases/latest
+          MIHOMO_URL=$(python3 -c "import json; d=json.load(open('/tmp/mihomo.json')); print([a['browser_download_url'] for a in d['assets'] if 'linux-amd64' in a['name'] and a['name'].endswith('.gz')][0])")
           echo "mihomo: $MIHOMO_URL"
-          curl -sL "$MIHOMO_URL" -o tools/mihomo.gz
+          curl -sSL --retry 3 "$MIHOMO_URL" -o tools/mihomo.gz
           gzip -dc tools/mihomo.gz > tools/mihomo
           chmod +x tools/mihomo
           # sing-box: 取最新 release 里 linux-amd64 的 tar.gz 包
-          SINGBOX_URL=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/SagerNet/sing-box/releases/latest \
-            | python3 -c "import json,sys; d=json.load(sys.stdin); print([a['browser_download_url'] for a in d['assets'] if 'linux-amd64' in a['name'] and a['name'].endswith('.tar.gz')][0])")
+          curl -sS -f --retry 5 --retry-delay 20 --retry-all-errors \
+            -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
+            -o /tmp/singbox.json -w "sing-box API HTTP %{http_code}\n" \
+            https://api.github.com/repos/SagerNet/sing-box/releases/latest
+          SINGBOX_URL=$(python3 -c "import json; d=json.load(open('/tmp/singbox.json')); print([a['browser_download_url'] for a in d['assets'] if 'linux-amd64' in a['name'] and a['name'].endswith('.tar.gz')][0])")
           echo "sing-box: $SINGBOX_URL"
-          curl -sL "$SINGBOX_URL" -o tools/sing-box.tar.gz
+          curl -sSL --retry 3 "$SINGBOX_URL" -o tools/sing-box.tar.gz
           tar -xzf tools/sing-box.tar.gz -C tools
           find tools -maxdepth 2 -name 'sing-box' -type f -exec chmod +x {} \;
           SINGBOX_BIN=$(find tools -maxdepth 2 -name 'sing-box' -type f | head -n 1)
