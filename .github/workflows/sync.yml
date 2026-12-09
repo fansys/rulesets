@@ -36,14 +36,14 @@ jobs:
           set -e
           mkdir -p tools
           # mihomo: 取最新 release 里 linux-amd64 的 gz 包
-          MIHOMO_URL=$(curl -s https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
+          MIHOMO_URL=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
             | python3 -c "import json,sys; d=json.load(sys.stdin); print([a['browser_download_url'] for a in d['assets'] if 'linux-amd64' in a['name'] and a['name'].endswith('.gz')][0])")
           echo "mihomo: $MIHOMO_URL"
           curl -sL "$MIHOMO_URL" -o tools/mihomo.gz
           gzip -dc tools/mihomo.gz > tools/mihomo
           chmod +x tools/mihomo
           # sing-box: 取最新 release 里 linux-amd64 的 tar.gz 包
-          SINGBOX_URL=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest \
+          SINGBOX_URL=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/SagerNet/sing-box/releases/latest \
             | python3 -c "import json,sys; d=json.load(sys.stdin); print([a['browser_download_url'] for a in d['assets'] if 'linux-amd64' in a['name'] and a['name'].endswith('.tar.gz')][0])")
           echo "sing-box: $SINGBOX_URL"
           curl -sL "$SINGBOX_URL" -o tools/sing-box.tar.gz
