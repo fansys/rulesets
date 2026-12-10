@@ -32,17 +32,19 @@
 
 流程:浅克隆 v2fly 上游 → Python 3.11 跑 `scripts/build.py` 生成全部文本与 JSON
 → mihomo 编译 Clash `.mrs`、sing-box 编译 `.srs` → 进入 `dist/` 初始化独立仓库,
-单次强制推送覆盖 **`release` 分支** (`git push --force origin release`)。
+单次强制推送覆盖 **`release` 分支** (`git push --force origin release`)
+→ 并行清掉 jsDelivr 上聚合层文件与 README 的缓存。
 
 `release` 分支每次只有一次提交,永久保持仓库体积精简,无历史膨胀。
 订阅地址一律走 `release` 分支,不要用 `main`。
 
 ## 双轨输出
 
-- `Atomic/` (原子精细层):全量自动生成 1000+ 个独立单应用/单服务规则集,
-  如 `Loon/Atomic/Netflix/Netflix.list`
-- `Aggregated/` (聚合策略层):按严格优先级向下减法互斥去重,生成 14 个
-  开箱即用的核心策略大集合,完全互斥、零冲突
+- `APP/` (原子精细层):全量自动生成 1554 个独立单应用/单服务规则集,
+  位于各客户端 `APP/` 子目录下,如 `Loon/APP/Google/Google.list`
+- 聚合策略层:按严格优先级向下减法互斥去重,生成 14 个
+  开箱即用的核心策略大集合,直接放在各客户端根目录下,
+  如 `Loon/China.list`,完全互斥、零冲突
 
 14 个聚合组优先级 (1 → 14,高优先级已出现的规则会从所有低优先级组剔除):
 
@@ -68,39 +70,47 @@
 自建的 Cloudflare 站点写进 `custom/Aggregated/China.list` 后,
 会自动从 Global 和 Advertising 中豁免。
 
-熔断:构建结束检查核心集合数量 (Advertising ≥ 3000、Global ≥ 5000、
-China ≥ 5000),低于阈值直接非零退出,阻止覆盖线上 `release` 分支。
+熔断:构建结束检查核心集合数量 (Advertising ≥ 1000、Global ≥ 5000、
+China ≥ 5000,另有 Google / Microsoft ≥ 50),低于阈值直接非零退出,阻止覆盖线上 `release` 分支。
 单源下载失败只警告跳过,不中断主流程。
 
-## 5 大客户端订阅 URL
+## 7 端订阅 URL
 
-基础地址:`https://raw.githubusercontent.com/fanzbus/rulesets/release/`
+基础地址 (任选其一):
 
-`<Client>` 为 Clash / Loon / Shadowrocket / QuantumultX / Singbox 之一,
-`<Name>` 为聚合组名 (如 `China`) 或原子名 (如 `Netflix`)。
+- 原站:`https://raw.githubusercontent.com/fanzbus/rulesets/release/`
+- jsDelivr CDN:`https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/`
+
+`<Client>` 为 AdGuard / Clash / Loon / Shadowrocket / Surge / QuantumultX / Singbox 之一,
+`<Name>` 为聚合组名 (如 `China`) 或原子名 (如 `Google`,注意大小写与源文件名一致)。
 
 | 客户端 | 聚合组订阅示例 | 原子订阅示例 |
 | --- | --- | --- |
-| Clash | `Clash/Aggregated/China.yaml` | `Clash/Atomic/Netflix/Netflix.yaml` |
-| Clash (二进制) | `Clash/Aggregated/China_Domain.mrs`、`China_IP.mrs` | `Clash/Atomic/Netflix/Netflix_Domain.mrs` |
-| Loon | `Loon/Aggregated/China.list` | `Loon/Atomic/Netflix/Netflix.list` |
-| Shadowrocket | `Shadowrocket/Aggregated/China.list` | `Shadowrocket/Atomic/Netflix/Netflix.list` |
-| QuantumultX | `QuantumultX/Aggregated/China.list` | `QuantumultX/Atomic/Netflix/Netflix.list` |
-| Singbox | `Singbox/Aggregated/China.json`、`China.srs` | `Singbox/Atomic/Netflix/Netflix.json` |
+| AdGuard | `AdGuard/China.txt` | `AdGuard/APP/Google/Google.txt` |
+| Clash | `Clash/China.yaml` | `Clash/APP/Google/Google.yaml` |
+| Clash (二进制) | `Clash/China_Domain.mrs`、`China_IP.mrs` | `Clash/APP/Google/Google_Domain.mrs` |
+| Loon | `Loon/China.list` | `Loon/APP/Google/Google.list` |
+| Shadowrocket | `Shadowrocket/China.list` | `Shadowrocket/APP/Google/Google.list` |
+| Surge | `Surge/China.list` | `Surge/APP/Google/Google.list` |
+| QuantumultX | `QuantumultX/China.list` | `QuantumultX/APP/Google/Google.list` |
+| Singbox | `Singbox/China.json`、`China.srs` | `Singbox/APP/Google/Google.json` |
 
-完整示例:
+完整示例 (jsDelivr):
 
 ```text
-https://raw.githubusercontent.com/fanzbus/rulesets/release/Clash/Aggregated/China.yaml
-https://raw.githubusercontent.com/fanzbus/rulesets/release/Clash/Aggregated/China_Domain.mrs
-https://raw.githubusercontent.com/fanzbus/rulesets/release/Loon/Aggregated/Global.list
-https://raw.githubusercontent.com/fanzbus/rulesets/release/Singbox/Aggregated/China.srs
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Clash/China.yaml
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Clash/China_Domain.mrs
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Loon/Global.list
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Singbox/China.srs
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/AdGuard/China.txt
 ```
 
 Clash 的 `.yaml` 为标准 `payload:` 列表 (IP 规则带 `,no-resolve`);
 分离式的 `*_Domain.mrs` 和 `*_IP.mrs` 解决单文件编译丢失 IP 段的问题,
 建议优先订阅 `.mrs`。
 Singbox 为 `version: 2` 的 `.json` 及编译后的 `.srs`。
+AdGuard 为 adblock 语法 (`||域名^`),IP 类规则无法表达已略过,只有域名规则。
+Surge 与 Loon 同格式。
 
 ## 本地试跑
 
@@ -112,7 +122,7 @@ python scripts/build.py
 ```
 
 注意:`scripts/build.py` 没有命令行参数,运行时会真实拉取全部下游源并执行
-熔断校验 (Advertising ≥ 3000、Global ≥ 5000、China ≥ 5000,另有 Google / Microsoft ≥ 50),
+熔断校验 (Advertising ≥ 1000、Global ≥ 5000、China ≥ 5000,另有 Google / Microsoft ≥ 50),
 网络不通或上游异常时会直接报错退出,不会覆盖线上 `release` 分支。
 
 ## 自定义规则
