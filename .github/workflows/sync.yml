@@ -86,26 +86,43 @@ jobs:
             "$SINGBOX_BIN" rule-set compile --output "${f%.json}.srs" "$f"
           done
 
-      - name: Publish to release branch
+      - name: Publish to per-client release branches
         run: |
           set -e
-          cd dist
-          git init -b release
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "chore: sync rulesets $(date -u +%Y-%m-%dT%H:%M:%SZ)" || exit 0
-          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
-          git push --force origin release
+          # 每个客户端单独一个分支：release-clash / release-loon /
+          # release-shadowrocket / release-quantumultx / release-singbox /
+          # release-adguard / release-surge；分支根目录即该客户端文件，
+          # 订阅地址不再带客户端目录一层。单分支 21–47MB，全部进
+          # jsDelivr 50MB 限额内（原 release 分支 226MB 常触发 403）。
+          # 每个分支每次只有一次提交，无历史膨胀。
+          for client in Clash Loon Shadowrocket QuantumultX Singbox AdGuard Surge; do
+            branch="release-$(echo "$client" | tr 'A-Z' 'a-z')"
+            cd "dist/$client"
+            cp ../README.md .
+            git init -b "$branch" -q
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -qm "chore: sync rulesets $(date -u +%Y-%m-%dT%H:%M:%SZ)" || { cd ../..; continue; }
+            git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+            git push --force origin "$branch"
+            cd ../..
+          done
 
       - name: Purge jsDelivr CDN cache
         run: |
           # jsDelivr 会缓存分支文件；发布后清掉订阅文件的缓存，否则每天构建
-          # 的新内容可能要等缓存过期才下发。只清聚合层文件（各客户端根目录
-          # 下的文件）+ README.md + AI 目录根文件（整合 AI）：APP（原子）层
-          # 与 AI 工具子目录有上万个文件，逐个清要几小时，且极少有人直接订阅原子文件。
-          # 并行清、单文件失败只记日志，不让任务失败。
+          # 的新内容可能要等缓存过期才下发。按客户端分支逐个清：聚合层文件
+          # （分支根目录下的文件，含 README.md）+ AI 目录根文件（整合 AI）：
+          # APP（原子）层与 AI 工具子目录有上万个文件，逐个清要几小时，
+          # 且极少有人直接订阅原子文件。并行清、单文件失败只记日志，
+          # 不让任务失败。
           cd dist
-          find . -maxdepth 2 -type f | sed 's#^\./##' | sort | tee /tmp/purge-list.txt | wc -l
-          find . -path './*/AI/*' -maxdepth 3 -type f | sed 's#^\./##' | sort >> /tmp/purge-list.txt
-          < /tmp/purge-list.txt xargs -P 8 -I{} sh -c 'c=$(curl -s -o /dev/null -w "%{http_code}" "https://purge.jsdelivr.net/gh/${{ github.repository }}@release/{}" || echo 000); echo "purge {}: HTTP $c"' || true
+          for client in Clash Loon Shadowrocket QuantumultX Singbox AdGuard Surge; do
+            branch="release-$(echo "$client" | tr 'A-Z' 'a-z')"
+            ( cd "$client" && find . -maxdepth 1 -type f | sed 's#^\./##' | sort > "/tmp/purge-$branch.txt" )
+            ( cd "$client" && find . -path './AI/*' -maxdepth 2 -type f | sed 's#^\./##' | sort >> "/tmp/purge-$branch.txt" )
+            sed -i "s#^#https://purge.jsdelivr.net/gh/${{ github.repository }}@$branch/#" "/tmp/purge-$branch.txt"
+            wc -l < "/tmp/purge-$branch.txt"
+            < "/tmp/purge-$branch.txt" xargs -P 8 -I{} sh -c 'c=$(curl -s -o /dev/null -w "%{http_code}" "{}" || echo 000); echo "purge {}: HTTP $c"' || true
+          done
