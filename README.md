@@ -86,8 +86,8 @@ China ≥ 5000,另有 Google / Microsoft ≥ 50),低于阈值直接非零退出,
 
 基础地址 (任选其一，`<branch>` 为发布分支):
 
-- 原站:`https://raw.githubusercontent.com/fanzbus/rulesets/<branch>/`
-- jsDelivr CDN:`https://cdn.jsdelivr.net/gh/fanzbus/rulesets@<branch>/`
+- 原站:`https://raw.githubusercontent.com/fansys/rulesets/<branch>/`
+- jsDelivr CDN:`https://cdn.jsdelivr.net/gh/fansys/rulesets@<branch>/`
 
 | 发布分支 `<branch>` | 内容 | 体积（内容字节） |
 | --- | --- | --- |
@@ -120,11 +120,11 @@ China ≥ 5000,另有 Google / Microsoft ≥ 50),低于阈值直接非零退出,
 完整示例 (jsDelivr):
 
 ```text
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@Clash/China.yaml
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@Clash/China_Domain.mrs
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@Loon/Global.list
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@Singbox/China.srs
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@AdGuard/China.txt
+https://cdn.jsdelivr.net/gh/fansys/rulesets@Clash/China.yaml
+https://cdn.jsdelivr.net/gh/fansys/rulesets@Clash/China_Domain.mrs
+https://cdn.jsdelivr.net/gh/fansys/rulesets@Loon/Global.list
+https://cdn.jsdelivr.net/gh/fansys/rulesets@Singbox/China.srs
+https://cdn.jsdelivr.net/gh/fansys/rulesets@AdGuard/China.txt
 ```
 
 Clash 的 `.yaml` 为标准 `payload:` 列表 (IP 规则带 `,no-resolve`);
@@ -137,8 +137,8 @@ Surge 与 Loon 同格式。
 AI 整合规则（各端同理，订阅一份覆盖全部 AI 工具）:
 
 ```text
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@Loon/AI/AI.list
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@Clash/AI/AI.yaml
+https://cdn.jsdelivr.net/gh/fansys/rulesets@Loon/AI/AI.list
+https://cdn.jsdelivr.net/gh/fansys/rulesets@Clash/AI/AI.yaml
 ```
 
 ## 本地试跑
