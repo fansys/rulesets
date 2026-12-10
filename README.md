@@ -14,7 +14,7 @@
 ├── .github/workflows/sync.yml   # 每日定时 + 触发工作流
 ├── custom/                      # 个人规则 (最高优先级与豁免权)
 │   ├── Allow.list               # 全局广告白名单 (从 Advertising 中剔除)
-│   ├── Aggregated/              # 针对 11 个聚合大集合的补充 (China / Global / Lan)
+│   ├── Aggregated/              # 针对 15 个聚合大集合的补充 (China / Global / Lan)
 │   └── Atomic/                  # 针对单个原子规则的补充 (如 OpenAI.list)
 ├── scripts/build.py             # 解析、融合、剪枝、熔断与多端导出引擎 (纯标准库)
 └── README.md
@@ -46,25 +46,29 @@
   另有整合的 `AI` 规则在 `AI/` 根目录,如 `Loon/AI/AI.list`,
   订阅一份即覆盖全部 AI 工具（OpenAI、Claude、Gemini、DeepSeek 等 29 个，
   按 v2fly category-ai-* 分类划定）。
-- 聚合策略层:按严格优先级向下减法互斥去重,生成 11 个
+- 聚合策略层:按严格优先级向下减法互斥去重,生成 15 个
   开箱即用的核心策略大集合,直接放在各客户端根目录下,
   如 `Loon/China.list`,完全互斥、零冲突
 
-11 个聚合组优先级 (1 → 11,高优先级已出现的规则会从所有低优先级组剔除):
+15 个聚合组优先级 (1 → 15,高优先级已出现的规则会从所有低优先级组剔除):
 
 | 优先级 | 策略组 | 成员 |
 | --- | --- | --- |
 | 1 | Lan | Private (RFC 私有网段),最高保护,绝不被覆盖 |
 | 2 | Hijacking | 运营商劫持与恶意域名拦截 |
 | 3 | Advertising | AWAvenue + v2fly/category-ads-all,减去 Allow.list 与保护盾 |
-| 4 | Google | Google、Gemini、Google GeoIP/ASN |
-| 5 | Microsoft | Microsoft、Bing |
-| 6 | Twitter | Twitter 域名、GeoIP 与 ASN |
-| 7 | Apple | Apple、iCloud,已剥离 AppleTVPlus 与 AppleNews |
-| 8 | HKMTMedia | Bahamut、BiliIntl、TVB |
-| 9 | GlobalMedia | YouTube、Netflix、Disney、Spotify、TikTok、AppleTVPlus、AppleNews |
-| 10 | Global | GeolocationNotCN、GitHub、Telegram、Cloudflare、Discord、Steam、Docker |
-| 11 | China | ChinaDomain、Bilibili、Tencent、Alibaba、ByteDance、ChinaIP |
+| 4 | OpenAI | 保持纯净 |
+| 5 | Claude | 保持纯净 |
+| 6 | Grok | 保持纯净 |
+| 7 | Gemini | 保持纯净 |
+| 8 | Google | Google、Google GeoIP/ASN |
+| 9 | Microsoft | Microsoft、Bing |
+| 10 | Twitter | Twitter 域名、GeoIP 与 ASN |
+| 11 | Apple | Apple、iCloud,已剥离 AppleTVPlus 与 AppleNews |
+| 12 | HKMTMedia | Bahamut、BiliIntl、TVB |
+| 13 | GlobalMedia | YouTube、Netflix、Disney、Spotify、TikTok、AppleTVPlus、AppleNews |
+| 14 | Global | GeolocationNotCN、GitHub、Telegram、Cloudflare、Discord、Steam、Docker |
+| 15 | China | ChinaDomain、Bilibili、Tencent、Alibaba、ByteDance、ChinaIP |
 
 最高保护盾 `protected_direct` = Private + `custom/Aggregated/Lan.list` +
 `custom/Aggregated/China.list`,在生成第 3~13 组时被强制减去。

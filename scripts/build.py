@@ -112,15 +112,18 @@ CORE_ASNS = {
     "Google": ["15169", "396982"],
 }
 
-# 11 个核心聚合大集合（按严格优先级 1 -> 11 排列，向下减法互斥去重）。
-# OpenAI / Claude / Grok 三个 AI 聚合组已取消：整合的 AI 规则（AI/AI.*）
-# 已覆盖其全部规则，单独的组文件是冗余的；其规则不再参与聚合链减法，
-# 未被更高组持有的部分会落到 Global 组（AI 订阅仍以 AI/ 目录为准）。
+# 15 个核心聚合大集合（按严格优先级 1 -> 15 排列，向下减法互斥去重）。
+# OpenAI / Claude / Grok 三个 AI 聚合组已恢复（在客户端根目录）；
+# Gemini 新独立成组（排在 Grok 之后、Google 之前），不再并入 Google 组。
 AGGREGATED_GROUPS = [
     ("Lan", ["Private"]),
     ("Hijacking", ["Hijacking"]),
     ("Advertising", ["Advertising"]),
-    ("Google", ["Google", "Gemini"]),
+    ("OpenAI", ["OpenAI"]),
+    ("Claude", ["Claude"]),
+    ("Grok", ["Grok"]),
+    ("Gemini", ["Gemini"]),
+    ("Google", ["Google"]),
     ("Microsoft", ["Microsoft", "Bing"]),
     ("Twitter", ["Twitter"]),
     ("Apple", ["Apple", "iCloud"]),
@@ -627,7 +630,7 @@ def main():
     ai_merged = optimize_rules(ai_merged)
     write_client_files("AI", "AI", ai_merged, build_time, flat=True)
     print(f"  [AI] AI merged -> Total: {len(ai_merged)} (from {len(AI_TOOLS & set(atomic_rules))} AI tools)")
-    print(">>> [Step 5] Building 11 Aggregated priority policy rulesets...")
+    print(">>> [Step 5] Building 15 Aggregated priority policy rulesets...")
     allow_list = load_custom_file("custom/Allow.list")
     custom_agg = {name: load_custom_file(f"custom/Aggregated/{name}.list") for name, _ in AGGREGATED_GROUPS}
     # 最高保护集合（Lan 与自定义 China 直连规则拥有绝对豁免权）
@@ -655,7 +658,7 @@ def main():
         f"> **下游融合**：`MetaCubeX` + `Loyalsoldier` + `ACL4SSR` + `DustinWin`  ",
         f"> **精细原子规则集总数**：**{len(atomic_rules)}** 个（其中 {len(atomic_rules) - len(AI_TOOLS & set(atomic_rules))} 个在各客户端 `APP/` 目录下，{len(AI_TOOLS & set(atomic_rules))} 个 AI 工具在与 `APP/` 同级的 `AI/` 目录下；另有整合的 `AI` 规则（{len(ai_merged)} 条）在 `AI/` 根目录）",
         "",
-        "## 核心聚合规则集统计（11 组严格互斥、零冲突）",
+        "## 核心聚合规则集统计（15 组严格互斥、零冲突）",
         "",
         "| 匹配优先级 | 策略组名称 | 规则总条数 | 域名条数 | IP / ASN 条数 |",
         "| :---: | :--- | :---: | :---: | :---: |",
