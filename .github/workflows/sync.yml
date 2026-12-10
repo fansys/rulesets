@@ -106,14 +106,13 @@ jobs:
       - name: Publish to per-client release branches
         run: |
           set -e
-          # 每个客户端单独一个分支：release-clash / release-loon /
-          # release-shadowrocket / release-quantumultx / release-singbox /
-          # release-adguard / release-surge；分支根目录即该客户端文件，
-          # 订阅地址不再带客户端目录一层。单分支 21–47MB，全部进
-          # jsDelivr 50MB 限额内（原 release 分支 226MB 常触发 403）。
+          # 每个客户端单独一个分支：Clash / Loon / Shadowrocket /
+          # QuantumultX / Singbox / AdGuard / Surge；分支根目录即该客户端
+          # 文件，订阅地址不再带客户端目录一层。单分支 15–35MB，全部进
+          # jsDelivr 50MB 限额内（原 release 分支 174MB 常触发 403）。
           # 每个分支每次只有一次提交，无历史膨胀。
           for client in Clash Loon Shadowrocket QuantumultX Singbox AdGuard Surge; do
-            branch="release-$(echo "$client" | tr 'A-Z' 'a-z')"
+            branch="$client"
             cd "dist/$client"
             cp ../README.md .
             git init -b "$branch" -q
@@ -136,7 +135,7 @@ jobs:
           # 不让任务失败。
           cd dist
           for client in Clash Loon Shadowrocket QuantumultX Singbox AdGuard Surge; do
-            branch="release-$(echo "$client" | tr 'A-Z' 'a-z')"
+            branch="$client"
             ( cd "$client" && find . -maxdepth 1 -type f | sed 's#^\./##' | sort > "/tmp/purge-$branch.txt" )
             ( cd "$client" && find . -path './AI/*' -maxdepth 2 -type f | sed 's#^\./##' | sort >> "/tmp/purge-$branch.txt" )
             sed -i "s#^#https://purge.jsdelivr.net/gh/${{ github.repository }}@$branch/#" "/tmp/purge-$branch.txt"
