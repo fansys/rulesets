@@ -102,8 +102,10 @@ jobs:
         run: |
           # jsDelivr 会缓存分支文件；发布后清掉订阅文件的缓存，否则每天构建
           # 的新内容可能要等缓存过期才下发。只清聚合层文件（各客户端根目录
-          # 下的文件）+ README.md：APP（原子）层有上万个文件，逐个清要几小时，
+          # 下的文件）+ README.md + 整合的 AI 规则（APP/AI/AI.*，常用订阅
+          # 文件）：APP（原子）层其余文件有上万个，逐个清要几小时，
           # 且极少有人直接订阅原子文件。并行清、单文件失败只记日志，不让任务失败。
           cd dist
           find . -maxdepth 2 -type f | sed 's#^\./##' | sort | tee /tmp/purge-list.txt | wc -l
+          find . -path './*/APP/AI/AI.*' -type f | sed 's#^\./##' | sort >> /tmp/purge-list.txt
           < /tmp/purge-list.txt xargs -P 8 -I{} sh -c 'c=$(curl -s -o /dev/null -w "%{http_code}" "https://purge.jsdelivr.net/gh/${{ github.repository }}@release/{}" || echo 000); echo "purge {}: HTTP $c"' || true

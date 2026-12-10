@@ -139,6 +139,21 @@ MIN_THRESHOLDS = {
     "Microsoft": 50,
 }
 
+# AI 工具原子规则集：按 v2fly category-ai-* 分类划定（category-ai-cn /
+# category-ai-!cn 的成员，映射到原子名后）+ Gemini / Aixcoder（不在上述
+# 分类里、但明确是 AI 工具）。这些原子输出到各客户端 APP/AI/ 子目录，
+# 并在 APP/AI/ 根目录生成整合的 AI 规则（全部 AI 工具的并集，订阅一份
+# 即覆盖全部 AI 工具）。14 个聚合组不受影响（OpenAI / Claude / Grok
+# 聚合组仍在各客户端根目录）。
+AI_TOOLS = {
+    "Aixcoder", "Askdiandian", "CategoryAiCn", "CategoryAiRu",
+    "Cerebras", "Claude", "Comfy", "Cursor", "Deepseek", "Doubao",
+    "Elevenlabs", "Envato", "Gemini", "GithubCopilot", "GoogleDeepmind",
+    "Grok", "Groq", "Huggingface", "JetbrainsAi", "Liveperson", "Manus",
+    "MetaAi", "OpenAI", "Perplexity", "Poe", "Trae", "Windsurf",
+    "XiaomiAi", "Youmind",
+}
+
 
 # ==============================================================================
 # 2. v2fly 原生源文件递归解析器
@@ -381,7 +396,7 @@ def optimize_rules(rules, protected_parents=None):
 # ==============================================================================
 # 4. 五大客户端格式导出器
 # ==============================================================================
-def write_client_files(category, name, rules, build_time, out_base="dist"):
+def write_client_files(category, name, rules, build_time, out_base="dist", subdir=""):
     """
     输出 7 端独立规则集：
     - Clash: .yaml + 分离的 _Domain.domain.txt / _IP.ip.txt（供 mihomo 编译双模 .mrs）
@@ -390,7 +405,8 @@ def write_client_files(category, name, rules, build_time, out_base="dist"):
     - Singbox: version 2 .json（供 sing-box 编译 .srs）
     - AdGuard: adblock 语法 .txt（||域名^）；IP 类规则无法表达，略过
     路径结构：聚合组直接放在各客户端根目录下；原子规则放在各客户端 APP/
-    子目录下（按来源名分子目录）。
+    子目录下（按来源名分子目录）；subdir 非空时再下一层，如 AI 工具的
+    APP/AI/<Name>/，整合的 AI 规则在 APP/AI/ 根目录。
     """
     sorted_rules = sorted(rules, key=lambda x: (x[0], x[1]))
     if not sorted_rules:
@@ -442,7 +458,7 @@ def write_client_files(category, name, rules, build_time, out_base="dist"):
 
     def get_path(client, filename):
         if category == "APP":
-            d = os.path.join(out_base, client, "APP", name)
+            d = os.path.join(out_base, client, "APP", subdir, name)
         else:
             # 聚合组直接放在客户端根目录下，不再套 Aggregated/ 一层
             d = os.path.join(out_base, client)
@@ -594,7 +610,19 @@ def main():
         raw = atomic_rules[pname] | custom_atomic
         atomic_raw[pname] = raw
         atomic_rules[pname] = optimize_rules(raw)
-        write_client_files("APP", pname, atomic_rules[pname], build_time)
+        # AI 工具单独放 APP/AI/ 子目录；其余原子仍在 APP/ 根目录
+        write_client_files("APP", pname, atomic_rules[pname], build_time,
+                           subdir="AI" if pname in AI_TOOLS else "")
+    # 整合 AI 规则：全部 AI 工具原子规则的并集，再做一次剪枝去重。
+    # 注意不传 subdir：name="AI" 本身就是 APP/AI/ 目录，文件直接落在
+    # APP/AI/ 根目录（AI.list / AI.yaml / AI.json …），与 29 个工具
+    # 子目录并列；若传 subdir="AI" 会误建成 APP/AI/AI/ 子目录。
+    ai_merged = set()
+    for pname in sorted(AI_TOOLS):
+        ai_merged |= atomic_rules.get(pname, set())
+    ai_merged = optimize_rules(ai_merged)
+    write_client_files("APP", "AI", ai_merged, build_time)
+    print(f"  [AI] AI merged -> Total: {len(ai_merged)} (from {len(AI_TOOLS & set(atomic_rules))} AI tools)")
     print(">>> [Step 5] Building 14 Aggregated priority policy rulesets...")
     allow_list = load_custom_file("custom/Allow.list")
     custom_agg = {name: load_custom_file(f"custom/Aggregated/{name}.list") for name, _ in AGGREGATED_GROUPS}
@@ -621,7 +649,7 @@ def main():
         f"> **最后自动构建时间**：`{build_time}`  ",
         f"> **主力源头**：`v2fly/domain-list-community` + `gaoyifan/china-operator-ip` + `AWAvenue-Ads-Rule`  ",
         f"> **下游融合**：`MetaCubeX` + `Loyalsoldier` + `ACL4SSR` + `DustinWin`  ",
-        f"> **精细原子规则集总数**：**{len(atomic_rules)}** 个（位于各客户端 `APP/` 目录下）",
+        f"> **精细原子规则集总数**：**{len(atomic_rules)}** 个（位于各客户端 `APP/` 目录下；其中 {len(AI_TOOLS & set(atomic_rules))} 个 AI 工具在 `APP/AI/` 子目录，另有整合的 `AI` 规则（{len(ai_merged)} 条）在 `APP/AI/` 根目录）",
         "",
         "## 核心聚合规则集统计（14 组严格互斥、零冲突）",
         "",

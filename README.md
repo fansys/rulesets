@@ -41,7 +41,11 @@
 ## 双轨输出
 
 - `APP/` (原子精细层):全量自动生成 1554 个独立单应用/单服务规则集,
-  位于各客户端 `APP/` 子目录下,如 `Loon/APP/Google/Google.list`
+  位于各客户端 `APP/` 子目录下,如 `Loon/APP/Google/Google.list`。
+  其中 AI 工具单独放在 `APP/AI/` 子目录下,如 `Loon/APP/AI/OpenAI/OpenAI.list`;
+  另有整合的 `AI` 规则在 `APP/AI/` 根目录,如 `Loon/APP/AI/AI.list`,
+  订阅一份即覆盖全部 AI 工具（OpenAI、Claude、Gemini、DeepSeek 等 29 个，
+  按 v2fly category-ai-* 分类划定）。
 - 聚合策略层:按严格优先级向下减法互斥去重,生成 14 个
   开箱即用的核心策略大集合,直接放在各客户端根目录下,
   如 `Loon/China.list`,完全互斥、零冲突
@@ -111,6 +115,13 @@ Clash 的 `.yaml` 为标准 `payload:` 列表 (IP 规则带 `,no-resolve`);
 Singbox 为 `version: 2` 的 `.json` 及编译后的 `.srs`。
 AdGuard 为 adblock 语法 (`||域名^`),IP 类规则无法表达已略过,只有域名规则。
 Surge 与 Loon 同格式。
+
+AI 整合规则（各端同理，订阅一份覆盖全部 AI 工具）:
+
+```text
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Loon/APP/AI/AI.list
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Clash/APP/AI/AI.yaml
+```
 
 ## 本地试跑
 
