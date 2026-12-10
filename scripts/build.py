@@ -24,7 +24,7 @@ AWAVENUE_URL = "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/
 AUX_META_GEOIP = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/{}.list"
 AUX_LOYALSOLDIER = "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/{}.txt"
 
-# 下游仓库细化规则融合字典（同名自动并集融合；新名自动创建独立 Atomic 规则集）
+# 下游仓库细化规则融合字典（同名自动并集融合；新名自动创建独立 APP 规则集）
 DOWNSTREAM_EXTENSIONS = {
     "OpenAI": [
         "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.list",
@@ -383,11 +383,14 @@ def optimize_rules(rules, protected_parents=None):
 # ==============================================================================
 def write_client_files(category, name, rules, build_time, out_base="dist"):
     """
-    输出 5 端独立规则集：
+    输出 7 端独立规则集：
     - Clash: .yaml + 分离的 _Domain.domain.txt / _IP.ip.txt（供 mihomo 编译双模 .mrs）
-    - Loon & Shadowrocket: 各自独立目录的 .list（仿 blackmatrix7 目录层级）
+    - Loon & Shadowrocket & Surge: 各自独立目录的 .list（Surge 与 Loon 同格式）
     - QuantumultX: 转换为 HOST-SUFFIX / IP6-CIDR 语法的 .list
     - Singbox: version 2 .json（供 sing-box 编译 .srs）
+    - AdGuard: adblock 语法 .txt（||域名^）；IP 类规则无法表达，略过
+    路径结构：聚合组直接放在各客户端根目录下；原子规则放在各客户端 APP/
+    子目录下（按来源名分子目录）。
     """
     sorted_rules = sorted(rules, key=lambda x: (x[0], x[1]))
     if not sorted_rules:
@@ -396,6 +399,7 @@ def write_client_files(category, name, rules, build_time, out_base="dist"):
     clash_lines = ["payload:"]
     clash_domains, clash_ips = [], []
     surge_lines = []
+    adguard_lines = []
     qx_lines = []
     sb_domain, sb_suffix, sb_keyword, sb_ip, sb_asn = [], [], [], [], []
 
@@ -421,6 +425,12 @@ def write_client_files(category, name, rules, build_time, out_base="dist"):
             clash_lines.append(f"  - '{r_type},{val}'")
             surge_lines.append(f"{r_type},{val}")
             qx_lines.append(f"{r_type.replace('DOMAIN', 'HOST')},{val}")
+            # AdGuard 只支持域名类规则（adblock 语法）：DOMAIN 与
+            # DOMAIN-SUFFIX 都写成 ||域名^（后者含子域名，前者会被放宽到
+            # 子域名，属可接受的近似）；DOMAIN-KEYWORD 无等价写法、IP 类
+            # 规则无法表达，均略过。
+            if r_type in ("DOMAIN", "DOMAIN-SUFFIX"):
+                adguard_lines.append(f"||{val}^")
             if r_type == "DOMAIN":
                 clash_domains.append(val)
                 sb_domain.append(val)
@@ -431,10 +441,11 @@ def write_client_files(category, name, rules, build_time, out_base="dist"):
                 sb_keyword.append(val)
 
     def get_path(client, filename):
-        if category == "Atomic":
-            d = os.path.join(out_base, client, "Atomic", name)
+        if category == "APP":
+            d = os.path.join(out_base, client, "APP", name)
         else:
-            d = os.path.join(out_base, client, "Aggregated")
+            # 聚合组直接放在客户端根目录下，不再套 Aggregated/ 一层
+            d = os.path.join(out_base, client)
         os.makedirs(d, exist_ok=True)
         return os.path.join(d, filename)
 
@@ -448,14 +459,14 @@ def write_client_files(category, name, rules, build_time, out_base="dist"):
         with open(get_path("Clash", f"{name}_IP.ip.txt"), "w", encoding="utf-8") as f:
             f.write("\n".join(clash_ips) + "\n")
 
-    # 2. Loon & Shadowrocket（独立目录，纯两段式规则）
+    # 2. Loon & Shadowrocket & Surge（独立目录，纯两段式规则）
     header = (
         f"# NAME: {name}\n"
         f"# TYPE: {category}\n"
         f"# UPDATED: {build_time}\n"
         f"# TOTAL: {len(surge_lines)}\n"
     )
-    for client in ("Loon", "Shadowrocket"):
+    for client in ("Loon", "Shadowrocket", "Surge"):
         with open(get_path(client, f"{name}.list"), "w", encoding="utf-8") as f:
             f.write(header + "\n".join(surge_lines) + "\n")
 
@@ -488,6 +499,19 @@ def write_client_files(category, name, rules, build_time, out_base="dist"):
 
     with open(get_path("Singbox", f"{name}.json"), "w", encoding="utf-8") as f:
         json.dump({"version": 2, "rules": [sb_rule_obj]}, f, indent=2)
+
+    # 5. AdGuard（adblock 语法 .txt，注释用 !）
+    # 注意：DOMAIN 与 DOMAIN-SUFFIX 在 AdGuard 里都会写成 ||域名^，同一域名
+    # 若两种类型都有会产生重复行，先去重再写，TOTAL 以去重后为准。
+    adguard_lines = list(dict.fromkeys(adguard_lines))
+    ag_header = (
+        f"! NAME: {name}\n"
+        f"! TYPE: {category}\n"
+        f"! UPDATED: {build_time}\n"
+        f"! TOTAL: {len(adguard_lines)}\n"
+    )
+    with open(get_path("AdGuard", f"{name}.txt"), "w", encoding="utf-8") as f:
+        f.write(ag_header + "\n".join(adguard_lines if adguard_lines else ["||invalid.example.com^"]) + "\n")
 
 
 
@@ -563,14 +587,14 @@ def main():
         for asn in asns:
             atomic_rules[pname].add(("IP-ASN", asn))
 
-    print(f">>> [Step 4] Optimizing & exporting {len(atomic_rules)} Atomic rulesets...")
+    print(f">>> [Step 4] Optimizing & exporting {len(atomic_rules)} APP rulesets...")
     atomic_raw = {}
     for pname in sorted(atomic_rules.keys()):
         custom_atomic = load_custom_file(f"custom/Atomic/{pname}.list")
         raw = atomic_rules[pname] | custom_atomic
         atomic_raw[pname] = raw
         atomic_rules[pname] = optimize_rules(raw)
-        write_client_files("Atomic", pname, atomic_rules[pname], build_time)
+        write_client_files("APP", pname, atomic_rules[pname], build_time)
     print(">>> [Step 5] Building 14 Aggregated priority policy rulesets...")
     allow_list = load_custom_file("custom/Allow.list")
     custom_agg = {name: load_custom_file(f"custom/Aggregated/{name}.list") for name, _ in AGGREGATED_GROUPS}
@@ -597,9 +621,9 @@ def main():
         f"> **最后自动构建时间**：`{build_time}`  ",
         f"> **主力源头**：`v2fly/domain-list-community` + `gaoyifan/china-operator-ip` + `AWAvenue-Ads-Rule`  ",
         f"> **下游融合**：`MetaCubeX` + `Loyalsoldier` + `ACL4SSR` + `DustinWin`  ",
-        f"> **精细原子规则集总数**：**{len(atomic_rules)}** 个（位于各客户端 `Atomic/` 目录下）",
+        f"> **精细原子规则集总数**：**{len(atomic_rules)}** 个（位于各客户端 `APP/` 目录下）",
         "",
-        "## 核心聚合规则集统计（`Aggregated/` - 14 组严格互斥、零冲突）",
+        "## 核心聚合规则集统计（14 组严格互斥、零冲突）",
         "",
         "| 匹配优先级 | 策略组名称 | 规则总条数 | 域名条数 | IP / ASN 条数 |",
         "| :---: | :--- | :---: | :---: | :---: |",
