@@ -319,21 +319,42 @@ def load_custom_file(filepath):
         return parse_aux_lines(f.read())
 
 
-def optimize_rules(rules):
+def parent_suffixes(domain):
+    """域名（含自身）的全部父后缀链，如 tv.apple.com -> {tv.apple.com, apple.com, com}"""
+    parts = domain.split(".")
+    return {".".join(parts[i:]) for i in range(len(parts))}
+
+
+def covered_by_suffixes(val, suffixes):
+    """域名/后缀 val 是否被 suffixes 中任一后缀覆盖（含自身相等）"""
+    return bool(parent_suffixes(val) & suffixes)
+
+
+def optimize_rules(rules, protected_parents=None):
     """
     双重压缩优化引擎：
     1. 域名后缀 Trie 树剪枝：存在 DOMAIN-SUFFIX,example.com 时，自动移除所有 *.example.com 子项
     2. CIDR 路由网段聚合：使用 ipaddress.collapse_addresses 合并相邻和重叠的 IPv4/IPv6 网段
+    3. 通用 carve-out：protected_parents 是低优先级组域名规则的父后缀集合；
+       若本组某后缀覆盖了低优先级组的规则（该后缀出现在 protected_parents 里），
+       拆掉该后缀、保留其下明细规则，否则运行时低优先级组的显式规则会被本组
+       宽泛后缀先截获（如 Apple 组的 apple.com 截获 GlobalMedia 的 tv.apple.com）。
+       carve-out 只针对后缀覆盖，不改变精确规则的归属（精确重复仍由高优先级
+       组持有，见 Step 5 的 accumulated 减法）。
     """
     suffixes = {val for r_type, val in rules if r_type == "DOMAIN-SUFFIX"}
+    blocked = (suffixes & protected_parents) if protected_parents else set()
+    kept_suffixes = suffixes - blocked
     v4_nets, v6_nets = [], []
     optimized = set()
 
     for r_type, val in rules:
         if r_type in ("DOMAIN", "DOMAIN-SUFFIX"):
+            if r_type == "DOMAIN-SUFFIX" and val in blocked:
+                continue
             parts = val.split(".")
             start_idx = 1 if r_type == "DOMAIN-SUFFIX" else 0
-            is_redundant = any(".".join(parts[i:]) in suffixes for i in range(start_idx, len(parts) - 1))
+            is_redundant = any(".".join(parts[i:]) in kept_suffixes for i in range(start_idx, len(parts) - 1))
             if not is_redundant:
                 optimized.add((r_type, val))
         elif r_type == "IP-CIDR":
@@ -543,15 +564,32 @@ def main():
             atomic_rules[pname].add(("IP-ASN", asn))
 
     print(f">>> [Step 4] Optimizing & exporting {len(atomic_rules)} Atomic rulesets...")
+    atomic_raw = {}
     for pname in sorted(atomic_rules.keys()):
         custom_atomic = load_custom_file(f"custom/Atomic/{pname}.list")
-        atomic_rules[pname] = optimize_rules(atomic_rules[pname] | custom_atomic)
+        raw = atomic_rules[pname] | custom_atomic
+        atomic_raw[pname] = raw
+        atomic_rules[pname] = optimize_rules(raw)
         write_client_files("Atomic", pname, atomic_rules[pname], build_time)
     print(">>> [Step 5] Building 14 Aggregated priority policy rulesets...")
     allow_list = load_custom_file("custom/Allow.list")
     custom_agg = {name: load_custom_file(f"custom/Aggregated/{name}.list") for name, _ in AGGREGATED_GROUPS}
     # 最高保护集合（Lan 与自定义 China 直连规则拥有绝对豁免权）
-    protected_direct = atomic_rules.get("Private", set()) | custom_agg["Lan"] | custom_agg["China"]
+    protected_direct = atomic_raw.get("Private", set()) | custom_agg["Lan"] | custom_agg["China"]
+    # 各组原始域名规则（未剪枝）：供 carve-out 保护集使用。用原始集合算，
+    # 超集是安全的（多拆无害，漏拆才有害），但须在循环里排除已被当前组
+    # 及更高组持有或覆盖的部分（见 claimed_exact / higher_raw_suffixes）。
+    group_raw_domains = {}
+    for gname, members in AGGREGATED_GROUPS:
+        rules = set()
+        for m in members:
+            for r_type, val in atomic_raw.get(m, set()):
+                if r_type in ("DOMAIN", "DOMAIN-SUFFIX"):
+                    rules.add((r_type, val))
+        for r_type, val in custom_agg[gname]:
+            if r_type in ("DOMAIN", "DOMAIN-SUFFIX"):
+                rules.add((r_type, val))
+        group_raw_domains[gname] = rules
     accumulated_higher_rules = set()
     stats_md = [
         "# 自动化全端高精分流规则库（v2fly 源头驱动 + 下游细化融合）",
@@ -566,24 +604,66 @@ def main():
         "| 匹配优先级 | 策略组名称 | 规则总条数 | 域名条数 | IP / ASN 条数 |",
         "| :---: | :--- | :---: | :---: | :---: |",
     ]
+    # 排在当前组之前（含当前组）的各组原始规则精确集合，及严格更高组的
+    # 原始后缀集合：用于 carve-out 保护集的排除。低优先级组的某条规则，
+    # 若已被当前组或更高组精确持有、或被更高组原始后缀覆盖，则它实际不会
+    # 落到低优先级组，不应据此拆当前组的后缀——否则如 Microsoft 的 644 个
+    # 后缀会被 Global 原始集里的同名规则（category-companies 全量 include
+    # 了 microsoft 文件）全部误拆。
+    # carve-out 保护对象：仅媒体组（HKMTMedia / GlobalMedia）的显式规则受保护，
+    # 不被厂商组宽泛后缀截获（如 TV+ 不被 Apple 的 apple.com 截获）。
+    # 广告组永不参与 carve-out（拦截须最大化）；其他组（Google/Microsoft 等）
+    # 的后缀不拆——它们的触发规则多为 Global/China 原始集里的偶然收录
+    #（如 time.google.com、mcr.microsoft.com），拆后缀会丢掉整片未列名子域名。
+    CARVEOUT_MEDIA_GROUPS = ("HKMTMedia", "GlobalMedia")
+    claimed_exact = set()
+    higher_raw_suffixes = set()
     for idx, (group_name, members) in enumerate(AGGREGATED_GROUPS, 1):
-        merged = set()
+        group_raw = set()
         for m in members:
-            merged |= atomic_rules.get(m, set())
-        merged |= custom_agg[group_name]
+            group_raw |= atomic_raw.get(m, set())
+        group_raw |= custom_agg[group_name]
         if group_name == "Apple":
             # v2fly 的 apple 文件 include:apple-tvplus / apple-news 两个外区媒体文件，
             # 必须从 Apple 组剥离，否则 TV+/News 走直连、轮不到 GlobalMedia。
-            # 注意：此为集合级精确剥离；Apple 组若含 DOMAIN-SUFFIX,apple.com 这类
-            # 宽泛后缀，运行时仍会按后缀覆盖 TV+/News 子域名（后缀覆盖问题需
-            # carve-out 感知剪枝另行处理，不在本行范围内）。
-            merged -= (atomic_rules.get("AppleTVPlus", set()) | atomic_rules.get("AppleNews", set()))
+            # 注意：这里在原始（未剪枝）集合上减，TV+ 的 8 条精确规则此时仍是
+            # 成员，减法有效；剪枝后做同样减法是 no-op。剥离后的 group_raw 同
+            # 时进 claimed_exact，这样 TV+ 规则才不会被误判为“Apple 已精确
+            # 持有”而从保护集里排除——配合下面的通用 carve-out（拆掉覆盖
+            # TV+ 的 apple.com 等后缀），TV+ 才能真正落到 GlobalMedia。
+            group_raw -= (atomic_raw.get("AppleTVPlus", set()) | atomic_raw.get("AppleNews", set()))
+        claimed_exact |= group_raw
+        # 通用 carve-out 保护集（仅媒体组规则受保护，广告组不参与）：
+        # 低优先级媒体组的原始域名规则中，排除已被当前组及更高组精确持有、
+        # 或被更高组原始后缀覆盖的部分；剩余规则的父后缀集合即本组后缀的禁区。
+        later_parents = set()
+        if group_name != "Advertising":
+            for later_name, _ in AGGREGATED_GROUPS[idx:]:
+                if later_name not in CARVEOUT_MEDIA_GROUPS:
+                    continue
+                for r_type, val in group_raw_domains[later_name]:
+                    if (r_type, val) in claimed_exact:
+                        continue
+                    if covered_by_suffixes(val, higher_raw_suffixes):
+                        continue
+                    later_parents |= parent_suffixes(val)
+        merged = set(group_raw)
         if group_name == "Advertising":
             merged -= allow_list
         if group_name not in ("Lan", "China"):
             merged -= protected_direct
         merged -= accumulated_higher_rules
-        merged = optimize_rules(merged)
+        # 覆盖感知减法：丢弃已被高优先级组后缀覆盖的规则（运行时反正先命中
+        # 高优先级组，留着是死规则）；只针对域名规则，IP/ASN 不动。
+        higher_suffixes = {val for r_type, val in accumulated_higher_rules if r_type == "DOMAIN-SUFFIX"}
+        if higher_suffixes:
+            merged = {
+                (r_type, val)
+                for r_type, val in merged
+                if r_type not in ("DOMAIN", "DOMAIN-SUFFIX") or not covered_by_suffixes(val, higher_suffixes)
+            }
+        merged = optimize_rules(merged, protected_parents=later_parents)
+        higher_raw_suffixes |= {val for r_type, val in group_raw if r_type == "DOMAIN-SUFFIX"}
         accumulated_higher_rules |= merged
         if group_name in MIN_THRESHOLDS and len(merged) < MIN_THRESHOLDS[group_name]:
             raise RuntimeError(
