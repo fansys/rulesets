@@ -18,7 +18,16 @@ V2FLY_DATA_DIR = "upstream/domain-list-community/data"
 # 源头级主力 IP 与去广告源
 CHINA_IP_V4_URL = "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt"
 CHINA_IP_V6_URL = "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt"
-AWAVENUE_URL = "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml"
+# AdGuard 官方过滤器（Adblock 格式）：按组取域名规则
+# Privacy = 追踪防护(3) + RU Counters(212)；EasyPrivacy 独立成组(118)；
+# Advertising 精选 = EasyList(101) + EasyList China(104) + AdGuard Chinese(224)。
+# Annoyances / Social 暂不接入。AWAvenue 已替换为上述三件套。
+ADGUARD_FILTER_BASE = "https://filters.adtidy.org/extension/chromium/filters/{}.txt"
+ADGUARD_FILTERS = {
+    "Privacy": [3, 212],
+    "EasyPrivacy": [118],
+    "Advertising": [101, 104, 224],
+}
 
 # 辅助兜底源（补充特定服务 IP 段与大盘兜底）
 AUX_META_GEOIP = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/{}.list"
@@ -112,12 +121,16 @@ CORE_ASNS = {
     "Google": ["15169", "396982"],
 }
 
-# 15 个核心聚合大集合（按严格优先级 1 -> 15 排列，向下减法互斥去重）。
+# 17 个核心聚合大集合（按严格优先级 1 -> 17 排列，向下减法互斥去重）。
 # OpenAI / Claude / Grok 三个 AI 聚合组已恢复（在客户端根目录）；
 # Gemini 新独立成组（排在 Grok 之后、Google 之前），不再并入 Google 组。
+# Privacy / EasyPrivacy 为 AdGuard 追踪组（新建）：排在 Hijacking 之后、
+# Advertising 之前；两者只保留 Hijacking 未覆盖的部分（优先级减法自动实现）。
 AGGREGATED_GROUPS = [
     ("Lan", ["Private"]),
     ("Hijacking", ["Hijacking"]),
+    ("Privacy", ["Privacy"]),
+    ("EasyPrivacy", ["EasyPrivacy"]),
     ("Advertising", ["Advertising"]),
     ("OpenAI", ["OpenAI"]),
     ("Claude", ["Claude"]),
@@ -136,6 +149,8 @@ AGGREGATED_GROUPS = [
 # 熔断校验阈值（低于此数量判定为上游拉取异常，直接终止并拒绝覆盖线上 release 分支）
 MIN_THRESHOLDS = {
     "Advertising": 1000,
+    "Privacy": 500,
+    "EasyPrivacy": 5000,
     "Global": 5000,
     "China": 5000,
     "Google": 50,
@@ -326,6 +341,38 @@ def parse_aux_lines(text, is_ip_list=False):
         elif "." in line and "/" not in line:
             rules.add(("DOMAIN-SUFFIX", line.lower()))
 
+    return rules
+
+
+def parse_adblock_lines(text):
+    """将 AdGuard 过滤器（Adblock 格式）转为 (RULE_TYPE, VALUE) 元组集合。
+    只取 ||域名^ 拦截规则；@@||域名^ 全局例外从拦截集里减去（带 $domain=
+    限定的站内例外不全局删）；路径规则（||域名/路径）、正则、化妆规则略过；
+    IP 字面量转 IP-CIDR/32。返回格式与 parse_aux_lines 一致。"""
+    block, exc = set(), set()
+    ipv4 = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith(("!", "[", "#")):
+            continue
+        if line.startswith("@@"):
+            # 只有无 $domain= 限定的例外才是全局放行
+            m = re.match(r"^@@\|\|([A-Za-z0-9._-]+)\^(?:$|\$)", line)
+            if m and "$domain=" not in line:
+                exc.add(m.group(1).lower())
+            continue
+        m = re.match(r"^\|\|([A-Za-z0-9._-]+)\^(?:$|\$)", line)
+        if m:
+            block.add(m.group(1).lower())
+    rules = set()
+    for d in block:
+        if ipv4.match(d):
+            rules.add(("IP-CIDR", f"{d}/32"))
+            continue
+        # 例外：去掉等于例外域名或是其子域的拦截域名
+        if d in exc or (parent_suffixes(d) - {d}) & exc:
+            continue
+        rules.add(("DOMAIN-SUFFIX", d))
     return rules
 
 
@@ -571,7 +618,6 @@ def main():
     aux_tasks = [
         ("ChinaIP", True, CHINA_IP_V4_URL),
         ("ChinaIP", True, CHINA_IP_V6_URL),
-        ("Advertising", False, AWAVENUE_URL),
         ("Hijacking", False, AUX_LOYALSOLDIER.format("reject")),
         ("ChinaDomain", False, AUX_LOYALSOLDIER.format("direct")),
         ("GeolocationNotCN", False, AUX_LOYALSOLDIER.format("proxy")),
@@ -588,6 +634,21 @@ def main():
                 atomic_rules.setdefault(pname, set()).update(parse_aux_lines(fut.result(), is_ip_list=is_ip))
             except Exception as e:
                 print(f"[Warn] Aux source fetch failed ({url}): {e}")
+    # AdGuard 官方过滤器（Adblock 格式）：Privacy / EasyPrivacy / Advertising 三组
+    print(">>> [Step 2b] Fetching AdGuard filters (Adblock format)...")
+    adguard_tasks = []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for pname, fids in ADGUARD_FILTERS.items():
+            for fid in fids:
+                url = ADGUARD_FILTER_BASE.format(fid)
+                adguard_tasks.append((pname, fid, pool.submit(fetch_url, url)))
+        for pname, fid, fut in adguard_tasks:
+            try:
+                parsed = parse_adblock_lines(fut.result())
+                atomic_rules.setdefault(pname, set()).update(parsed)
+                print(f"  [AdGuard] filter {fid} -> {pname}: {len(parsed)} rules")
+            except Exception as e:
+                print(f"[Warn] AdGuard filter fetch failed ({fid}): {e}")
     # 将 v2fly 的 CategoryAdsAll 合并入 Advertising 主力广告集
     atomic_rules.setdefault("Advertising", set()).update(atomic_rules.get("CategoryAdsAll", set()))
     print(">>> [Step 3] Merging downstream fine-grained rulesets...")
@@ -630,7 +691,7 @@ def main():
     ai_merged = optimize_rules(ai_merged)
     write_client_files("AI", "AI", ai_merged, build_time, flat=True)
     print(f"  [AI] AI merged -> Total: {len(ai_merged)} (from {len(AI_TOOLS & set(atomic_rules))} AI tools)")
-    print(">>> [Step 5] Building 15 Aggregated priority policy rulesets...")
+    print(">>> [Step 5] Building 17 Aggregated priority policy rulesets...")
     allow_list = load_custom_file("custom/Allow.list")
     custom_agg = {name: load_custom_file(f"custom/Aggregated/{name}.list") for name, _ in AGGREGATED_GROUPS}
     # 最高保护集合（Lan 与自定义 China 直连规则拥有绝对豁免权）
@@ -654,11 +715,11 @@ def main():
         "# 自动化全端高精分流规则库（v2fly 源头驱动 + 下游细化融合）",
         "",
         f"> **最后自动构建时间**：`{build_time}`  ",
-        f"> **主力源头**：`v2fly/domain-list-community` + `gaoyifan/china-operator-ip` + `AWAvenue-Ads-Rule`  ",
+        f"> **主力源头**：`v2fly/domain-list-community` + `gaoyifan/china-operator-ip` + `AdGuard 官方过滤器`  ",
         f"> **下游融合**：`MetaCubeX` + `Loyalsoldier` + `ACL4SSR` + `DustinWin`  ",
         f"> **精细原子规则集总数**：**{len(atomic_rules)}** 个（其中 {len(atomic_rules) - len(AI_TOOLS & set(atomic_rules))} 个在各客户端 `APP/` 目录下，{len(AI_TOOLS & set(atomic_rules))} 个 AI 工具在与 `APP/` 同级的 `AI/` 目录下；另有整合的 `AI` 规则（{len(ai_merged)} 条）在 `AI/` 根目录）",
         "",
-        "## 核心聚合规则集统计（15 组严格互斥、零冲突）",
+        "## 核心聚合规则集统计（17 组严格互斥、零冲突）",
         "",
         "| 匹配优先级 | 策略组名称 | 规则总条数 | 域名条数 | IP / ASN 条数 |",
         "| :---: | :--- | :---: | :---: | :---: |",
@@ -740,3 +801,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
