@@ -35,28 +35,28 @@ jobs:
         run: |
           set -e
           mkdir -p tools
-          # mihomo: 取最新 release 里 linux-amd64 的 gz 包
-          # 注意：仅加 GITHUB_TOKEN 不够——2026-12-09 的 run 48344833090 日志证实
-          # Authorization 头已发送（日志里可见掩码），仍返回无 assets 的错误体。
-          # 根因是共享 runner 出口 IP 偶发触发 GitHub 次级限流（12-03、12-07、
-          # 12-09 三次失败，12-05/06/08/09 白天均成功），故此处加重试 + 打印 HTTP 状态。
-          curl -sS -f --retry 5 --retry-delay 20 --retry-all-errors \
-            -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
-            -o /tmp/mihomo.json -w "mihomo API HTTP %{http_code}\n" \
-            https://api.github.com/repos/MetaCubeX/mihomo/releases/latest
-          MIHOMO_URL=$(python3 -c "import json; d=json.load(open('/tmp/mihomo.json')); print([a['browser_download_url'] for a in d['assets'] if 'linux-amd64' in a['name'] and a['name'].endswith('.gz')][0])")
-          echo "mihomo: $MIHOMO_URL"
-          curl -sSL --retry 3 "$MIHOMO_URL" -o tools/mihomo.gz
+          # 不走 api.github.com：2026-12-09 两次实测——未认证调 releases/latest
+          # 偶发被限流（KeyError: 'assets'），加 Authorization: Bearer $GITHUB_TOKEN
+          # 后又稳定返回 401（run 48348799250，重试 5 次仍 401，说明该 token 在
+          # runner 里不可用）。改为走 github.com 的 /releases/latest 重定向取
+          # tag，再拼下载地址，全程无需认证、不受 API 限流；沙盒已实测整链可用。
+          get_latest_tag() {
+            # $1 = owner/repo，输出如 v1.19.34
+            curl -sS --retry 5 --retry-delay 20 --retry-all-errors -I "https://github.com/$1/releases/latest" \
+              | grep -i '^location:' | sed -E 's#.*/tag/##; s#\r##g; s#[[:space:]]##g'
+          }
+          MIHOMO_TAG=$(get_latest_tag MetaCubeX/mihomo)
+          [ -n "$MIHOMO_TAG" ] || { echo "failed to resolve mihomo tag" >&2; exit 1; }
+          echo "mihomo: $MIHOMO_TAG"
+          curl -sSL --retry 3 -f "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_TAG}/mihomo-linux-amd64-${MIHOMO_TAG}.gz" -o tools/mihomo.gz
           gzip -dc tools/mihomo.gz > tools/mihomo
           chmod +x tools/mihomo
-          # sing-box: 取最新 release 里 linux-amd64 的 tar.gz 包
-          curl -sS -f --retry 5 --retry-delay 20 --retry-all-errors \
-            -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
-            -o /tmp/singbox.json -w "sing-box API HTTP %{http_code}\n" \
-            https://api.github.com/repos/SagerNet/sing-box/releases/latest
-          SINGBOX_URL=$(python3 -c "import json; d=json.load(open('/tmp/singbox.json')); print([a['browser_download_url'] for a in d['assets'] if 'linux-amd64' in a['name'] and a['name'].endswith('.tar.gz')][0])")
-          echo "sing-box: $SINGBOX_URL"
-          curl -sSL --retry 3 "$SINGBOX_URL" -o tools/sing-box.tar.gz
+          # sing-box: 取最新 release 里 linux-amd64 的 tar.gz 包（资产名里的版本号不带 v）
+          SINGBOX_TAG=$(get_latest_tag SagerNet/sing-box)
+          [ -n "$SINGBOX_TAG" ] || { echo "failed to resolve sing-box tag" >&2; exit 1; }
+          echo "sing-box: $SINGBOX_TAG"
+          SINGBOX_VER="${SINGBOX_TAG#v}"
+          curl -sSL --retry 3 -f "https://github.com/SagerNet/sing-box/releases/download/${SINGBOX_TAG}/sing-box-${SINGBOX_VER}-linux-amd64.tar.gz" -o tools/sing-box.tar.gz
           tar -xzf tools/sing-box.tar.gz -C tools
           find tools -maxdepth 2 -name 'sing-box' -type f -exec chmod +x {} \;
           SINGBOX_BIN=$(find tools -maxdepth 2 -name 'sing-box' -type f | head -n 1)
