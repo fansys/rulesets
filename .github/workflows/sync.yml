@@ -97,3 +97,17 @@ jobs:
           git commit -m "chore: sync rulesets $(date -u +%Y-%m-%dT%H:%M:%SZ)" || exit 0
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin release
+
+      - name: Purge jsDelivr CDN cache
+        run: |
+          # jsDelivr 会缓存分支文件；发布后逐个清掉 dist 下所有文件的缓存，
+          # 否则每天构建的新内容可能要等缓存过期才下发。清缓存是尽力而为：
+          # 单个文件失败只记日志，不让整个任务失败。
+          set -e
+          cd dist
+          find . -type f | sort | while read -r f; do
+            path="${f#./}"
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://purge.jsdelivr.net/gh/${{ github.repository }}@release/${path}" || echo "000")
+            echo "purge ${path}: HTTP ${code}"
+            sleep 0.2
+          done
