@@ -31,24 +31,27 @@
 - 手动:`workflow_dispatch` 可随时手动触发
 
 流程:浅克隆 v2fly 上游 → Python 3.11 跑 `scripts/build.py` 生成全部文本与 JSON
-→ mihomo 编译 Clash `.mrs`、sing-box 编译 `.srs` → 进入 `dist/` 初始化独立仓库,
-单次强制推送覆盖 **`release` 分支** (`git push --force origin release`)
+→ mihomo 编译 Clash `.mrs`、sing-box 编译 `.srs` → 把 `dist/` 里的汇总
+一次性强制推送到 `release` 分支，再把每个客户端目录分别强制推送到
+各自的分支（`Clash`、`Loon`、`Shadowrocket`、`QuantumultX`、`Singbox`、
+`AdGuard`、`Surge`，分支根目录即该客户端文件）
 → 并行清掉 jsDelivr 上聚合层文件与 README 的缓存。
 
-`release` 分支每次只有一次提交,永久保持仓库体积精简,无历史膨胀。
-订阅地址一律走 `release` 分支,不要用 `main`。
+每个发布分支每次只有一次提交,永久保持仓库体积精简,无历史膨胀。
+`release` 分支是全量汇总（7 个客户端都在里面），各客户端分支只含该客户端；
+订阅地址走各客户端的发布分支或汇总分支,不要用 `main`。
 
 ## 双轨输出
 
 - `APP/` (原子精细层):全量自动生成 1554 个独立单应用/单服务规则集,
-  位于各客户端 `APP/` 子目录下,如 `Loon/APP/Google/Google.list`。
-  其中 AI 工具单独放在与 `APP/` 同级的 `AI/` 目录下,如 `Loon/AI/OpenAI/OpenAI.list`;
-  另有整合的 `AI` 规则在 `AI/` 根目录,如 `Loon/AI/AI.list`,
+  位于各客户端分支 `APP/` 子目录下,如 `Loon` 分支里的 `APP/Google/Google.list`。
+  其中 AI 工具单独放在与 `APP/` 同级的 `AI/` 目录下,如 `Loon` 分支里的 `AI/OpenAI/OpenAI.list`;
+  另有整合的 `AI` 规则在 `AI/` 根目录,如 `Loon` 分支里的 `AI/AI.list`,
   订阅一份即覆盖全部 AI 工具（OpenAI、Claude、Gemini、DeepSeek 等 29 个，
   按 v2fly category-ai-* 分类划定）。
 - 聚合策略层:按严格优先级向下减法互斥去重,生成 15 个
-  开箱即用的核心策略大集合,直接放在各客户端根目录下,
-  如 `Loon/China.list`,完全互斥、零冲突
+  开箱即用的核心策略大集合,直接放在各客户端分支根目录下,
+  如 `Loon` 分支里的 `China.list`,完全互斥、零冲突
 
 15 个聚合组优先级 (1 → 15,高优先级已出现的规则会从所有低优先级组剔除):
 
@@ -76,38 +79,52 @@
 会自动从 Global 和 Advertising 中豁免。
 
 熔断:构建结束检查核心集合数量 (Advertising ≥ 1000、Global ≥ 5000、
-China ≥ 5000,另有 Google / Microsoft ≥ 50),低于阈值直接非零退出,阻止覆盖线上 `release` 分支。
+China ≥ 5000,另有 Google / Microsoft ≥ 50),低于阈值直接非零退出,阻止覆盖线上各发布分支。
 单源下载失败只警告跳过,不中断主流程。
 
 ## 7 端订阅 URL
 
-基础地址 (任选其一):
+基础地址 (任选其一，`<branch>` 为发布分支):
 
-- 原站:`https://raw.githubusercontent.com/fanzbus/rulesets/release/`
-- jsDelivr CDN:`https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/`
+- 原站:`https://raw.githubusercontent.com/fanzbus/rulesets/<branch>/`
+- jsDelivr CDN:`https://cdn.jsdelivr.net/gh/fanzbus/rulesets@<branch>/`
 
-`<Client>` 为 AdGuard / Clash / Loon / Shadowrocket / Surge / QuantumultX / Singbox 之一,
+| 发布分支 `<branch>` | 内容 | 体积（内容字节） |
+| --- | --- | --- |
+| `release` | 全量汇总：7 个客户端 | 174MB |
+| `Clash` | 仅 Clash（含 `.mrs`） | 35.1MB |
+| `Loon` | 仅 Loon | 24.5MB |
+| `Shadowrocket` | 仅 Shadowrocket | 24.5MB |
+| `QuantumultX` | 仅 QuantumultX | 22.7MB |
+| `Singbox` | 仅 Sing-box（含 `.srs`） | 27.5MB |
+| `AdGuard` | 仅 AdGuard | 15.4MB |
+| `Surge` | 仅 Surge | 24.5MB |
+
+各客户端分支都在 jsDelivr 50MB 限额内；汇总分支 `release` 超限额，jsDelivr 上偶发 403，走 jsDelivr 请用各客户端分支，原站走哪个分支都行。
+
 `<Name>` 为聚合组名 (如 `China`) 或原子名 (如 `Google`,注意大小写与源文件名一致)。
+
+以下路径均为各客户端发布分支根目录下的相对路径：
 
 | 客户端 | 聚合组订阅示例 | 原子订阅示例 |
 | --- | --- | --- |
-| AdGuard | `AdGuard/China.txt` | `AdGuard/APP/Google/Google.txt` |
-| Clash | `Clash/China.yaml` | `Clash/APP/Google/Google.yaml` |
-| Clash (二进制) | `Clash/China_Domain.mrs`、`China_IP.mrs` | `Clash/APP/Google/Google_Domain.mrs` |
-| Loon | `Loon/China.list` | `Loon/APP/Google/Google.list` |
-| Shadowrocket | `Shadowrocket/China.list` | `Shadowrocket/APP/Google/Google.list` |
-| Surge | `Surge/China.list` | `Surge/APP/Google/Google.list` |
-| QuantumultX | `QuantumultX/China.list` | `QuantumultX/APP/Google/Google.list` |
-| Singbox | `Singbox/China.json`、`China.srs` | `Singbox/APP/Google/Google.json` |
+| AdGuard | `China.txt` | `APP/Google/Google.txt` |
+| Clash | `China.yaml` | `APP/Google/Google.yaml` |
+| Clash (二进制) | `China_Domain.mrs`、`China_IP.mrs` | `APP/Google/Google_Domain.mrs` |
+| Loon | `China.list` | `APP/Google/Google.list` |
+| Shadowrocket | `China.list` | `APP/Google/Google.list` |
+| Surge | `China.list` | `APP/Google/Google.list` |
+| QuantumultX | `China.list` | `APP/Google/Google.list` |
+| Singbox | `China.json`、`China.srs` | `APP/Google/Google.json` |
 
 完整示例 (jsDelivr):
 
 ```text
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Clash/China.yaml
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Clash/China_Domain.mrs
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Loon/Global.list
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Singbox/China.srs
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/AdGuard/China.txt
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@Clash/China.yaml
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@Clash/China_Domain.mrs
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@Loon/Global.list
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@Singbox/China.srs
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@AdGuard/China.txt
 ```
 
 Clash 的 `.yaml` 为标准 `payload:` 列表 (IP 规则带 `,no-resolve`);
@@ -120,8 +137,8 @@ Surge 与 Loon 同格式。
 AI 整合规则（各端同理，订阅一份覆盖全部 AI 工具）:
 
 ```text
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Loon/AI/AI.list
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Clash/AI/AI.yaml
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@Loon/AI/AI.list
+https://cdn.jsdelivr.net/gh/fanzbus/rulesets@Clash/AI/AI.yaml
 ```
 
 ## 本地试跑
@@ -135,7 +152,7 @@ python scripts/build.py
 
 注意:`scripts/build.py` 没有命令行参数,运行时会真实拉取全部下游源并执行
 熔断校验 (Advertising ≥ 1000、Global ≥ 5000、China ≥ 5000,另有 Google / Microsoft ≥ 50),
-网络不通或上游异常时会直接报错退出,不会覆盖线上 `release` 分支。
+网络不通或上游异常时会直接报错退出,不会覆盖线上各发布分支。
 
 ## 自定义规则
 
@@ -143,7 +160,7 @@ python scripts/build.py
 - 聚合组补充:`custom/Aggregated/<Name>.list` (如 `China.list`、`Lan.list`)
 - 单个原子补充:`custom/Atomic/<Name>.list` (如 `OpenAI.list`)
 
-改完 push 到 `main` 即自动触发一次构建并更新 `release` 分支。
+改完 push 到 `main` 即自动触发一次构建并更新各发布分支。
 
 ## 数据源与致谢
 
