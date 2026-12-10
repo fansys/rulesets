@@ -86,6 +86,23 @@ jobs:
             "$SINGBOX_BIN" rule-set compile --output "${f%.json}.srs" "$f"
           done
 
+      - name: Publish to release branch
+        run: |
+          set -e
+          # release 分支保留，作为汇总：全部 7 个客户端都在里面（原站直接
+          # 可用；jsDelivr 上它仍超 50MB，jsDelivr 用户请走各客户端分支）。
+          # 注意：这一步必须在分客户端发布之前跑，否则分客户端步骤在
+          # dist/<Client>/ 里建的嵌套 .git 会让这里的 git add 把客户端
+          # 目录认成 gitlink。
+          cd dist
+          git init -b release
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: sync rulesets $(date -u +%Y-%m-%dT%H:%M:%SZ)" || exit 0
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin release
+
       - name: Publish to per-client release branches
         run: |
           set -e
@@ -126,3 +143,9 @@ jobs:
             wc -l < "/tmp/purge-$branch.txt"
             < "/tmp/purge-$branch.txt" xargs -P 8 -I{} sh -c 'c=$(curl -s -o /dev/null -w "%{http_code}" "{}" || echo 000); echo "purge {}: HTTP $c"' || true
           done
+          # 汇总 release 分支也清一遍（旧路径，带客户端目录一层）。
+          find . -maxdepth 2 -type f | sed 's#^\./##' | sort > /tmp/purge-release.txt
+          find . -path './*/AI/*' -maxdepth 3 -type f | sed 's#^\./##' | sort >> /tmp/purge-release.txt
+          sed -i "s#^#https://purge.jsdelivr.net/gh/${{ github.repository }}@release/#" /tmp/purge-release.txt
+          wc -l < /tmp/purge-release.txt
+          < /tmp/purge-release.txt xargs -P 8 -I{} sh -c 'c=$(curl -s -o /dev/null -w "%{http_code}" "{}" || echo 000); echo "purge {}: HTTP $c"' || true
