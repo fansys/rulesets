@@ -112,14 +112,14 @@ CORE_ASNS = {
     "Google": ["15169", "396982"],
 }
 
-# 14 个核心聚合大集合（按严格优先级 1 -> 14 排列，向下减法互斥去重）
+# 11 个核心聚合大集合（按严格优先级 1 -> 11 排列，向下减法互斥去重）。
+# OpenAI / Claude / Grok 三个 AI 聚合组已取消：整合的 AI 规则（AI/AI.*）
+# 已覆盖其全部规则，单独的组文件是冗余的；其规则不再参与聚合链减法，
+# 未被更高组持有的部分会落到 Global 组（AI 订阅仍以 AI/ 目录为准）。
 AGGREGATED_GROUPS = [
     ("Lan", ["Private"]),
     ("Hijacking", ["Hijacking"]),
     ("Advertising", ["Advertising"]),
-    ("OpenAI", ["OpenAI"]),
-    ("Claude", ["Claude"]),
-    ("Grok", ["Grok"]),
     ("Google", ["Google", "Gemini"]),
     ("Microsoft", ["Microsoft", "Bing"]),
     ("Twitter", ["Twitter"]),
@@ -152,11 +152,6 @@ AI_TOOLS = {
     "MetaAi", "OpenAI", "Perplexity", "Poe", "Trae", "Windsurf",
     "XiaomiAi", "Youmind",
 }
-
-# AI 聚合组：14 个聚合组里属于 AI 的三个，输出到各客户端 AI/ 目录
-# （与 APP/ 同级），不放在客户端根目录。优先级链与减法逻辑不变，
-# 只改输出位置；其余 11 个聚合组仍在各客户端根目录。
-AI_GROUPS = ("OpenAI", "Claude", "Grok")
 
 
 # ==============================================================================
@@ -410,7 +405,6 @@ def write_client_files(category, name, rules, build_time, out_base="dist", subdi
     - AdGuard: adblock 语法 .txt（||域名^）；IP 类规则无法表达，略过
     路径结构：聚合组直接放在各客户端根目录下；原子规则放在各客户端 APP/
     子目录下（按来源名分子目录）；AI 工具在与 APP/ 同级的 AI/ 目录下；
-    OpenAI / Claude / Grok 三个 AI 聚合组也在 AI/ 目录下（subdir="AI"）；
     flat=True 时文件直接落在 <category>/ 根目录（如整合的 AI 规则在
     AI/ 根目录），不建 <Name> 子目录。
     """
@@ -469,10 +463,8 @@ def write_client_files(category, name, rules, build_time, out_base="dist", subdi
             base = os.path.join(out_base, client, category, subdir)
             d = base if flat else os.path.join(base, name)
         else:
-            # 聚合组：默认放在客户端根目录下，不再套 Aggregated/ 一层；
-            # OpenAI / Claude / Grok 三个 AI 聚合组放在与 APP/ 同级的
-            # AI/ 目录下（subdir="AI"）
-            d = os.path.join(out_base, client, subdir) if subdir else os.path.join(out_base, client)
+            # 聚合组直接放在客户端根目录下，不再套 Aggregated/ 一层
+            d = os.path.join(out_base, client)
         os.makedirs(d, exist_ok=True)
         return os.path.join(d, filename)
 
@@ -635,7 +627,7 @@ def main():
     ai_merged = optimize_rules(ai_merged)
     write_client_files("AI", "AI", ai_merged, build_time, flat=True)
     print(f"  [AI] AI merged -> Total: {len(ai_merged)} (from {len(AI_TOOLS & set(atomic_rules))} AI tools)")
-    print(">>> [Step 5] Building 14 Aggregated priority policy rulesets...")
+    print(">>> [Step 5] Building 11 Aggregated priority policy rulesets...")
     allow_list = load_custom_file("custom/Allow.list")
     custom_agg = {name: load_custom_file(f"custom/Aggregated/{name}.list") for name, _ in AGGREGATED_GROUPS}
     # 最高保护集合（Lan 与自定义 China 直连规则拥有绝对豁免权）
@@ -663,7 +655,7 @@ def main():
         f"> **下游融合**：`MetaCubeX` + `Loyalsoldier` + `ACL4SSR` + `DustinWin`  ",
         f"> **精细原子规则集总数**：**{len(atomic_rules)}** 个（其中 {len(atomic_rules) - len(AI_TOOLS & set(atomic_rules))} 个在各客户端 `APP/` 目录下，{len(AI_TOOLS & set(atomic_rules))} 个 AI 工具在与 `APP/` 同级的 `AI/` 目录下；另有整合的 `AI` 规则（{len(ai_merged)} 条）在 `AI/` 根目录）",
         "",
-        "## 核心聚合规则集统计（14 组严格互斥、零冲突）",
+        "## 核心聚合规则集统计（11 组严格互斥、零冲突）",
         "",
         "| 匹配优先级 | 策略组名称 | 规则总条数 | 域名条数 | IP / ASN 条数 |",
         "| :---: | :--- | :---: | :---: | :---: |",
@@ -733,10 +725,7 @@ def main():
             raise RuntimeError(
                 f"[CRITICAL] 熔断触发：{group_name} 最终规则数仅为 {len(merged)}，低于安全阈值 {MIN_THRESHOLDS[group_name]}！"
             )
-        # OpenAI / Claude / Grok 三个 AI 聚合组输出到与 APP/ 同级的 AI/ 目录，
-        # 其余聚合组仍在各客户端根目录；优先级链与减法逻辑不变，只改输出位置
-        write_client_files("Aggregated", group_name, merged, build_time,
-                           subdir="AI" if group_name in AI_GROUPS else "")
+        write_client_files("Aggregated", group_name, merged, build_time)
         domain_cnt = sum(1 for r in merged if r[0].startswith("DOMAIN"))
         ip_asn_cnt = len(merged) - domain_cnt
         print(f"  [{idx:02d}] {group_name:<12} -> Total: {len(merged):<6} (Domain: {domain_cnt}, IP/ASN: {ip_asn_cnt})")

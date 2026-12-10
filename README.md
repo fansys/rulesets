@@ -14,7 +14,7 @@
 ├── .github/workflows/sync.yml   # 每日定时 + 触发工作流
 ├── custom/                      # 个人规则 (最高优先级与豁免权)
 │   ├── Allow.list               # 全局广告白名单 (从 Advertising 中剔除)
-│   ├── Aggregated/              # 针对 14 个聚合大集合的补充 (China / Global / Lan)
+│   ├── Aggregated/              # 针对 11 个聚合大集合的补充 (China / Global / Lan)
 │   └── Atomic/                  # 针对单个原子规则的补充 (如 OpenAI.list)
 ├── scripts/build.py             # 解析、融合、剪枝、熔断与多端导出引擎 (纯标准库)
 └── README.md
@@ -45,31 +45,26 @@
   其中 AI 工具单独放在与 `APP/` 同级的 `AI/` 目录下,如 `Loon/AI/OpenAI/OpenAI.list`;
   另有整合的 `AI` 规则在 `AI/` 根目录,如 `Loon/AI/AI.list`,
   订阅一份即覆盖全部 AI 工具（OpenAI、Claude、Gemini、DeepSeek 等 29 个，
-  按 v2fly category-ai-* 分类划定）；OpenAI、Claude、Grok 三个 AI
-  聚合组也在 `AI/` 根目录，如 `Loon/AI/OpenAI.list`。
-- 聚合策略层:按严格优先级向下减法互斥去重,生成 14 个
-  开箱即用的核心策略大集合,除 OpenAI、Claude、Grok 三个 AI 组在
-  `AI/` 目录外,其余 11 组直接放在各客户端根目录下,
+  按 v2fly category-ai-* 分类划定）。
+- 聚合策略层:按严格优先级向下减法互斥去重,生成 11 个
+  开箱即用的核心策略大集合,直接放在各客户端根目录下,
   如 `Loon/China.list`,完全互斥、零冲突
 
-14 个聚合组优先级 (1 → 14,高优先级已出现的规则会从所有低优先级组剔除):
+11 个聚合组优先级 (1 → 11,高优先级已出现的规则会从所有低优先级组剔除):
 
 | 优先级 | 策略组 | 成员 |
 | --- | --- | --- |
 | 1 | Lan | Private (RFC 私有网段),最高保护,绝不被覆盖 |
 | 2 | Hijacking | 运营商劫持与恶意域名拦截 |
 | 3 | Advertising | AWAvenue + v2fly/category-ads-all,减去 Allow.list 与保护盾 |
-| 4 | OpenAI | 保持纯净 |
-| 5 | Claude | 保持纯净 |
-| 6 | Grok | 保持纯净 |
-| 7 | Google | Google、Gemini、Google GeoIP/ASN |
-| 8 | Microsoft | Microsoft、Bing |
-| 9 | Twitter | Twitter 域名、GeoIP 与 ASN |
-| 10 | Apple | Apple、iCloud,已剥离 AppleTVPlus 与 AppleNews |
-| 11 | HKMTMedia | Bahamut、BiliIntl、TVB |
-| 12 | GlobalMedia | YouTube、Netflix、Disney、Spotify、TikTok、AppleTVPlus、AppleNews |
-| 13 | Global | GeolocationNotCN、GitHub、Telegram、Cloudflare、Discord、Steam、Docker |
-| 14 | China | ChinaDomain、Bilibili、Tencent、Alibaba、ByteDance、ChinaIP |
+| 4 | Google | Google、Gemini、Google GeoIP/ASN |
+| 5 | Microsoft | Microsoft、Bing |
+| 6 | Twitter | Twitter 域名、GeoIP 与 ASN |
+| 7 | Apple | Apple、iCloud,已剥离 AppleTVPlus 与 AppleNews |
+| 8 | HKMTMedia | Bahamut、BiliIntl、TVB |
+| 9 | GlobalMedia | YouTube、Netflix、Disney、Spotify、TikTok、AppleTVPlus、AppleNews |
+| 10 | Global | GeolocationNotCN、GitHub、Telegram、Cloudflare、Discord、Steam、Docker |
+| 11 | China | ChinaDomain、Bilibili、Tencent、Alibaba、ByteDance、ChinaIP |
 
 最高保护盾 `protected_direct` = Private + `custom/Aggregated/Lan.list` +
 `custom/Aggregated/China.list`,在生成第 3~13 组时被强制减去。
@@ -123,14 +118,6 @@ AI 整合规则（各端同理，订阅一份覆盖全部 AI 工具）:
 ```text
 https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Loon/AI/AI.list
 https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Clash/AI/AI.yaml
-```
-
-OpenAI、Claude、Grok 三个 AI 聚合组也在 `AI/` 根目录（各端同理）:
-
-```text
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Loon/AI/OpenAI.list
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Loon/AI/Claude.list
-https://cdn.jsdelivr.net/gh/fanzbus/rulesets@release/Loon/AI/Grok.list
 ```
 
 ## 本地试跑
