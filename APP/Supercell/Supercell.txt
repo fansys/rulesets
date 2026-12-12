@@ -1,0 +1,27 @@
+! NAME: Supercell
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 23
+||supercell.helpshift.com^
+||supercell.zendesk.com^
+||boombeach.com^
+||brawlstars.com^
+||brawlstarsgame.com^
+||clash.com^
+||clashmini.com^
+||clashofclans.com^
+||clashroyale.com^
+||clashroyaleapp.com^
+||gamesfirsthelsinki.com^
+||hayday.com^
+||haydaygame.com^
+||mo.co^
+||seeurlpcl.com^
+||squadbusters.com^
+||supercell.com^
+||supercell.net^
+||supercellcreators.com^
+||supercellgames.com^
+||supercellid.com^
+||supercellstore.com^
+||supr.cl^

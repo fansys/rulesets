@@ -1,0 +1,10 @@
+! NAME: Taihe
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||91q.com^
+||dmhmusic.com^
+||showstart.com^
+||taihe.com^
+||taihemusic.cn^
+||th-music.com^

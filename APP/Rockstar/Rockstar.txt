@@ -1,0 +1,11 @@
+! NAME: Rockstar
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||gamedownloads-rockstargames-com.akamaized.net^
+||media-rockstargames-com.akamaized.net^
+||videos-rockstargames-com.akamaized.net^
+||rockstargames.com^
+||rockstarnorth.com^
+||rsg.ms^
+||rsg.sc^

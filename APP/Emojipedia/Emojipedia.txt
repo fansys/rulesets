@@ -1,0 +1,8 @@
+! NAME: Emojipedia
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 4
+||emojipedia.org^
+||worldemojiawards.com^
+||worldemojiday.com^
+||xn--yt8h.la^

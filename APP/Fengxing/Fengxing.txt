@@ -1,0 +1,11 @@
+! NAME: Fengxing
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||fspcdn.com^
+||fun.tv^
+||funshion.com^
+||funshion.net^
+||ibidian.com^
+||jvcsmart.cn^
+||jvcsmart.com.cn^

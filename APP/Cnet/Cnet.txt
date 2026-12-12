@@ -1,0 +1,9 @@
+! NAME: Cnet
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||cnet.co.kr^
+||cnet.com^
+||cnet.de^
+||cnetfrance.fr^
+||download.com^

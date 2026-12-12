@@ -1,0 +1,12 @@
+! NAME: Golang
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 8
+||go-lang.com^
+||go-lang.net^
+||go-lang.org^
+||go.dev^
+||godoc.org^
+||golang.com^
+||golang.net^
+||golang.org^

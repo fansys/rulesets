@@ -1,0 +1,18 @@
+! NAME: Hetzner
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 14
+||first-ns.de^
+||hetzner-cloud.de^
+||hetzner.cloud^
+||hetzner.com^
+||hetzner.company^
+||hetzner.de^
+||hetzner.social^
+||htznr.li^
+||second-ns.com^
+||second-ns.de^
+||your-objectstorage.com^
+||your-server.de^
+||your-storagebox.de^
+||your-storageshare.de^

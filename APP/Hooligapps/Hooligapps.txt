@@ -1,0 +1,12 @@
+! NAME: Hooligapps
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 8
+||cuntempire.com^
+||cuntwars.com^
+||dirtyleague.com^
+||faptitans.com^
+||hooligapps.com^
+||slotbitches.com^
+||smutstone.com^
+||townofsins.com^

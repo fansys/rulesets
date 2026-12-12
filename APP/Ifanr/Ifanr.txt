@@ -1,0 +1,11 @@
+! NAME: Ifanr
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||coolbuy.com^
+||ifanr.cn^
+||ifanr.com^
+||ifanr.in^
+||ifanrusercontent.com^
+||ifanrx.com^
+||minapp.com^

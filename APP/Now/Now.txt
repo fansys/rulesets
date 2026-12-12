@@ -1,0 +1,10 @@
+! NAME: Now
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||now-ashare.com^
+||now-tv.com^
+||now.com^
+||now.com.hk^
+||nowe.com^
+||nowe.hk^

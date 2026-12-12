@@ -1,0 +1,12 @@
+! NAME: Idg
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 8
+||idg.com^
+||idgcommunications.net^
+||idgconnect-direct.com^
+||idgconnect-resources.com^
+||idgconnect.com^
+||idgesg.net^
+||idginc.com^
+||idginsiderpro.com^

@@ -1,0 +1,12 @@
+! NAME: Seasun
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 8
+||cbjq.com^
+||seasungames.cn^
+||seasungames.com^
+||seasunwbl.com^
+||testplus.cn^
+||xishanju.com^
+||xoyo.com^
+||xoyocdn.com^

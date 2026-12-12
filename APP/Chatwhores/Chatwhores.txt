@@ -1,0 +1,9 @@
+! NAME: Chatwhores
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||chatwhores.com^
+||chatwhores.net^
+||chatwhores.org^
+||chatwhores.sex^
+||chatwhores.tv^

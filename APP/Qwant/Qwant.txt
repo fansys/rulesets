@@ -1,0 +1,8 @@
+! NAME: Qwant
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 4
+||qwant.com^
+||qwant.de^
+||qwant.fr^
+||qwant.it^

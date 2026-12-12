@@ -1,0 +1,9 @@
+! NAME: Yy
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||duowan.com^
+||dwstatic.com^
+||yy.com^
+||yyeshop.cn^
+||yystatic.com^

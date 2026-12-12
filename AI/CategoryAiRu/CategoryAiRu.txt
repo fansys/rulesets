@@ -1,0 +1,17 @@
+! NAME: CategoryAiRu
+! TYPE: AI
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 13
+||aiesa.ru^
+||alice.yandex.net^
+||alice.yandex.ru^
+||alicepro.yandex.ru^
+||copymonkey.app^
+||devmachine.ai^
+||gerwin.io^
+||giga.chat^
+||gptunnel.ru^
+||polza.ai^
+||robotext.io^
+||rugpt.io^
+||tokenator.top^

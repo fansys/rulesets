@@ -1,0 +1,15 @@
+! NAME: Slack
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 11
+||slack-core.com^
+||slack-edge.com^
+||slack-files.com^
+||slack-imgs.com^
+||slack-msgs.com^
+||slack-redir.net^
+||slack.com^
+||slackb.com^
+||slackcertified.com^
+||slackdemo.com^
+||slackhq.com^

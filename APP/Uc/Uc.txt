@@ -1,0 +1,11 @@
+! NAME: Uc
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||open-uc.cn^
+||uc-engine.cn^
+||uc.cn^
+||uc123.com^
+||ucfly.com^
+||ucweb.com^
+||uczzd.cn^

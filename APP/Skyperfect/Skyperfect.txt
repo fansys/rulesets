@@ -1,0 +1,11 @@
+! NAME: Skyperfect
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||hominis.media^
+||jsati.com^
+||jsatmobile.com^
+||skyperfectjsat.space^
+||skyperfectv.co.jp^
+||spcc-sp.com^
+||sptvbroadcast.com^

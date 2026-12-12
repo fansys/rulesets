@@ -1,0 +1,12 @@
+! NAME: Yunfanjiasu
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 8
+||yfcache.com^
+||yfcalc.com^
+||yfcdn.net^
+||yfcloud.com^
+||yfdts.net^
+||yfp2p.net^
+||yfscdn.net^
+||yunfancdn.com^

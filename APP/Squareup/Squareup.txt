@@ -1,0 +1,16 @@
+! NAME: Squareup
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 12
+||cash.app^
+||cashbycashapp.com^
+||gosq.co^
+||gosq.com^
+||issquaredown.com^
+||issquareup.com^
+||mkt.com^
+||sellercommunity.com^
+||squarecapital.com^
+||squarecdn.com^
+||squarecloudservices.com^
+||squareup.com^

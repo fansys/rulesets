@@ -1,0 +1,11 @@
+! NAME: Gigabyte
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||gigabyte2.azureedge.net^
+||sa78gs.wpc.edgecastcdn.net^
+||sni1dcb6gl.wpc.edgecastcdn.net^
+||aorus.com^
+||aoruszone.cn^
+||gigabyte.cn^
+||gigabyte.com^

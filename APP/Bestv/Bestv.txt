@@ -1,0 +1,11 @@
+! NAME: Bestv
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||bbtv.cn^
+||bestv.com.cn^
+||bestvcdn.cn^
+||bestvcdn.com^
+||bestvcdn.com.cn^
+||bestvcdn.net^
+||smgbb.cn^

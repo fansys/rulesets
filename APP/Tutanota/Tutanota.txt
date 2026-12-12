@@ -1,0 +1,10 @@
+! NAME: Tutanota
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||keemail.me^
+||tuta.com^
+||tuta.io^
+||tutamail.com^
+||tutanota.com^
+||tutanota.de^

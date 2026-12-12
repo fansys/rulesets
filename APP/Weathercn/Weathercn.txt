@@ -1,0 +1,9 @@
+! NAME: Weathercn
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||hf-aw.cn^
+||hf-aw.com^
+||huafeng-accuweather.cn^
+||huafengaw.com^
+||weathercn.com^

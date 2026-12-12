@@ -1,0 +1,29 @@
+! NAME: Vatsim
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 25
+||vat-apac.com^
+||vatca.org^
+||vatcan.ca^
+||vatcar.net^
+||vateud.net^
+||vathk.com^
+||vatil.org.il^
+||vatjpn.org^
+||vatkor.net^
+||vatmex.com.mx^
+||vatnz.net^
+||vatpac.org^
+||vatprc.net^
+||vatroc.net^
+||vats.im^
+||vatsea.org^
+||vatsim.com.br^
+||vatsim.dev^
+||vatsim.me^
+||vatsim.net^
+||vatsim.uk^
+||vatssa.com^
+||vatsur.org^
+||vatusa.net^
+||vatwa.net^

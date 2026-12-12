@@ -1,0 +1,9 @@
+! NAME: Flickr
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||flic.kr^
+||flickr^
+||flickr.com^
+||flickr.net^
+||staticflickr.com^

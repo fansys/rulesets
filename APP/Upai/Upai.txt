@@ -1,0 +1,10 @@
+! NAME: Upai
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||aicdn.com^
+||oncdp.com^
+||upai.com^
+||upaiyun.com^
+||upcdn.net^
+||upyun.com^

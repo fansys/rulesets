@@ -1,0 +1,12 @@
+! NAME: Honor
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 8
+||hihonor.cn^
+||hihonor.com^
+||hihonorcdn.com^
+||hihonorcloud.com^
+||honor.cn^
+||honor.com^
+||honor.com.cn^
+||honorfile.com^

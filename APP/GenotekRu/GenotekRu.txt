@@ -1,0 +1,13 @@
+! NAME: GenotekRu
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 9
+||eligens.cl^
+||eligens.com.br^
+||eligens.io^
+||genetic-technologies.am^
+||genotek.am^
+||genotek.es^
+||genotek.eu^
+||genotek.health^
+||genotek.ru^

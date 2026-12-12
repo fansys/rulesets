@@ -1,0 +1,31 @@
+! NAME: Vercel
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 27
+||ai-sdk.dev^
+||err.sh^
+||hyper.is^
+||nextjs.org^
+||now.sh^
+||skills.sh^
+||static.fun^
+||title.sh^
+||turborepo.org^
+||vercel-dns.com^
+||vercel-status.com^
+||vercel.app^
+||vercel.blog^
+||vercel.com^
+||vercel.dev^
+||vercel.events^
+||vercel.live^
+||vercel.pub^
+||vercel.sh^
+||vercel.store^
+||zeit-world.co.uk^
+||zeit-world.com^
+||zeit-world.net^
+||zeit-world.org^
+||zeit.co^
+||zeit.sh^
+||zeitworld.com^

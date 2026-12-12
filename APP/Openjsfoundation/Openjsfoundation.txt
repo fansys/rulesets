@@ -1,0 +1,16 @@
+! NAME: Openjsfoundation
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 12
+||amp.akamaized.net^
+||amp.dev^
+||ampproject.com^
+||ampproject.net^
+||ampproject.org^
+||electronjs.org^
+||jquery.com^
+||jquerymobile.com^
+||jqueryui.com^
+||mochajs.org^
+||nodejs.org^
+||openjsf.org^

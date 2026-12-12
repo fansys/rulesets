@@ -1,0 +1,20 @@
+! NAME: Raiffeisenbank
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 16
+||aval.ua^
+||priorbank.by^
+||raiffeisen-kosovo.com^
+||raiffeisen-media.ru^
+||raiffeisen.al^
+||raiffeisen.hu^
+||raiffeisen.ro^
+||raiffeisen.ru^
+||raiffeisen.ua^
+||raiffeisenbank.ba^
+||raiffeisenbank.rs^
+||rb.cz^
+||rba.hr^
+||rbinternational.com^
+||rzb.at^
+||tatrabanka.sk^

@@ -1,0 +1,9 @@
+! NAME: Amp
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||amp.akamaized.net^
+||amp.dev^
+||ampproject.com^
+||ampproject.net^
+||ampproject.org^

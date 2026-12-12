@@ -1,0 +1,10 @@
+! NAME: Hentaichen
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||h-chan.me^
+||hentai-chan.com^
+||hentai-chan.live^
+||hentaichan.live^
+||hentaichan.me^
+||imgschan.xyz^

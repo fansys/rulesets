@@ -1,0 +1,12 @@
+! NAME: Stripe
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 8
+||link.com^
+||stripe-terminal-local-reader.net^
+||stripe.com^
+||stripe.dev^
+||stripe.events^
+||stripe.global^
+||stripe.network^
+||stripecdn.com^

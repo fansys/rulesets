@@ -1,0 +1,11 @@
+! NAME: Acfun
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||ac.fun^
+||acfun.cn^
+||acfun.net^
+||acfunchina.cn^
+||acfunchina.com^
+||acfunchina.net^
+||aixifan.com^

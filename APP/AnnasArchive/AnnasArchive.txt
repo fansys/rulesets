@@ -1,0 +1,12 @@
+! NAME: AnnasArchive
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 8
+||annas-archive.gd^
+||annas-archive.gl^
+||annas-archive.in^
+||annas-archive.li^
+||annas-archive.org^
+||annas-archive.pk^
+||annas-archive.pm^
+||annas-archive.se^

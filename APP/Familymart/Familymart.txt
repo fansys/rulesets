@@ -1,0 +1,11 @@
+! NAME: Familymart
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||famifun.com.tw^
+||family.co.jp^
+||family.com.tw^
+||familymart.com.cn^
+||familymart.com.my^
+||familymart.com.ph^
+||famima.vn^

@@ -1,0 +1,11 @@
+! NAME: Aljazeera
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||ajplus.net^
+||aljazeera.com^
+||aljazeera.net^
+||palestineremix.com^
+||sarajevopodopsadom.com^
+||srebrenica360.com^
+||syhacked.com^

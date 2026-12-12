@@ -1,0 +1,10 @@
+! NAME: Wasu
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||aichongzoo.cn^
+||hzdtv.tv^
+||hzman.net^
+||wasu.cn^
+||wasu.tv^
+||wasumedia.cn^

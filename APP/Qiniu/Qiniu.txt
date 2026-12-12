@@ -1,0 +1,14 @@
+! NAME: Qiniu
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 10
+||qbox.me^
+||qiniu.com^
+||qiniucdn.com^
+||qiniudn.com^
+||qiniudns.com^
+||qiniup.com^
+||qnsdk.com^
+||qnssl.com^
+||staticfile.net^
+||staticfile.org^

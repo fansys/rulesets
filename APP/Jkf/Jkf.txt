@@ -1,0 +1,9 @@
+! NAME: Jkf
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||jkf.net^
+||jkface.net^
+||jkforum.net^
+||jr24h.com^
+||jvid.com^

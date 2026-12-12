@@ -1,0 +1,12 @@
+! NAME: Libgen
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 8
+||gen.lib.rus.ec^
+||libgen.fun^
+||libgen.is^
+||libgen.life^
+||libgen.me^
+||libgen.rs^
+||libgen.st^
+||library.lol^

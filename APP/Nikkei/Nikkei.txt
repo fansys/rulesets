@@ -1,0 +1,10 @@
+! NAME: Nikkei
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||nikkei-cnbc.co.jp^
+||nikkei.co.jp^
+||nikkei.com^
+||nikkei.jp^
+||nikkei4946.com^
+||nikkeibp.co.jp^

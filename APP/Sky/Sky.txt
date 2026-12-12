@@ -1,0 +1,16 @@
+! NAME: Sky
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 12
+||sky^
+||sky.com^
+||skyassets.com^
+||skymansion.net^
+||skyoceanrescue.com^
+||skyoceanrescue.de^
+||skyoceanrescue.it^
+||skysports.com^
+||skysports.fr^
+||skysports.ie^
+||skysportsonline.com^
+||skysportsracing.com^

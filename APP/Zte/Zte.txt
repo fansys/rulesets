@@ -1,0 +1,11 @@
+! NAME: Zte
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||nubia.cn^
+||nubia.com^
+||redmagic.com^
+||zte.com.cn^
+||ztedevices.com^
+||ztemall.com^
+||ztems.com^

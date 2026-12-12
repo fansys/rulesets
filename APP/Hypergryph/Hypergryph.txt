@@ -1,0 +1,22 @@
+! NAME: Hypergryph
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 18
+||arknights.com^
+||arknights.com.cn^
+||gryphline.cn^
+||gryphline.com^
+||gryphline.com.cn^
+||gryphline.net^
+||hg-cdn.com^
+||hgto.cc^
+||hycdn.cn^
+||hycdn.com^
+||hypergryph.cn^
+||hypergryph.com^
+||hypergryph.com.cn^
+||hypergryph.net^
+||octavedge.com^
+||skland.com^
+||skland.net^
+||skport.com^

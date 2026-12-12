@@ -1,0 +1,16 @@
+! NAME: Wargaming
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 12
+||masteroforion.com^
+||wargaming.com^
+||wargaming.net^
+||wgcdn.co^
+||wgcrowd.io^
+||worldoftanks.com^
+||worldoftanks.eu^
+||worldofwarplanes.com^
+||worldofwarships.asia^
+||worldofwarships.com^
+||wotblitz.com^
+||wowsblitz.com^

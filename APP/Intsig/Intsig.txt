@@ -1,0 +1,9 @@
+! NAME: Intsig
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||camcard.com^
+||camscanner.com^
+||intsig.com^
+||intsig.net^
+||qixin.com^

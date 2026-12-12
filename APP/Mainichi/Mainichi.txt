@@ -1,0 +1,14 @@
+! NAME: Mainichi
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 10
+||machigoto.jp^
+||mainichi-athletepartners.jp^
+||mainichi.jp^
+||mainichibooks.com^
+||meijinsen.jp^
+||mirailab.tech^
+||mottainai.info^
+||newsgawakaru.com^
+||sponichi.co.jp^
+||weekly-economist.com^

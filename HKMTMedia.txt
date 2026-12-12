@@ -1,0 +1,23 @@
+! NAME: HKMTMedia
+! TYPE: Aggregated
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 19
+||gamer-cds.cdn.hinet.net^
+||gamer2-cds.cdn.hinet.net^
+||bahamut.akamaized.net^
+||bahamut.com.tw^
+||bigbigchannel.com.hk^
+||bigbigshop.com^
+||encoretvb.com^
+||gamer.com.tw^
+||mytvsuper.com^
+||neigbuy.com^
+||tvb.com^
+||tvb.com.au^
+||tvbanywhere.com^
+||tvbanywhere.com.sg^
+||tvbc.com.cn^
+||tvbeventpower.com.hk^
+||tvbusa.com^
+||tvbweekly.com^
+||tvmedia.net.au^

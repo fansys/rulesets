@@ -1,0 +1,7 @@
+! NAME: Icloudprivaterelay
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 3
+||mask-api.icloud.com^
+||mask-h2.icloud.com^
+||mask.icloud.com^

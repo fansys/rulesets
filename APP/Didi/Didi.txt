@@ -1,0 +1,16 @@
+! NAME: Didi
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 12
+||didi-food.com^
+||didi.cn^
+||didialift.com^
+||didiaustralia.blog^
+||didichuxing.com^
+||didiglobal.com^
+||didimobility.co.jp^
+||didistatic.com^
+||diditaxi.com.cn^
+||hongyibo.com.cn^
+||udache.com^
+||xiaojukeji.com^

@@ -1,0 +1,14 @@
+! NAME: Iqiyi
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 10
+||71.am^
+||71edge.com^
+||iq.com^
+||iqiyi.com^
+||iqiyipic.com^
+||pps.tv^
+||ppsimg.com^
+||qiyi.com^
+||qiyipic.com^
+||qy.net^

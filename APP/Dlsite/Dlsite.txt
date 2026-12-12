@@ -1,0 +1,14 @@
+! NAME: Dlsite
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 10
+||chobit.cc^
+||ci-en.jp^
+||ci-en.net^
+||dlaf.jp^
+||dlsite.com^
+||dlsite.com.tw^
+||dlsite.jp^
+||dlsitestudio.com^
+||nijiyome.jp^
+||triokini.com^

@@ -1,0 +1,15 @@
+! NAME: Whatsapp
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 11
+||wa.me^
+||whatsapp-plus.info^
+||whatsapp-plus.me^
+||whatsapp-plus.net^
+||whatsapp.cc^
+||whatsapp.com^
+||whatsapp.info^
+||whatsapp.net^
+||whatsapp.org^
+||whatsapp.tv^
+||whatsappbrand.com^

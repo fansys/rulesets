@@ -1,0 +1,10 @@
+! NAME: Suning
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||cnsuning.com^
+||suning.cn^
+||suning.com^
+||suningcloud.com^
+||suningestate.com^
+||suningholdings.com^

@@ -1,0 +1,10 @@
+! NAME: Cambridge
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||cam.ac.uk^
+||cambridge.org^
+||cambridgedigital.net^
+||cambridgemaths.org^
+||cambridgeschoolshakespeare.com^
+||dlib.eastview.com^

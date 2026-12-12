@@ -1,0 +1,27 @@
+! NAME: HuaweiDev
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 23
+||bisheng.cn^
+||bishengcompiler.cn^
+||devui.design^
+||gneec.com^
+||gneec.com.cn^
+||gneec3.com^
+||gneec4.com^
+||gneec7.com^
+||harmonyos.com^
+||hiascend.cn^
+||hiascend.com^
+||hiclc.com^
+||hikunpeng.cn^
+||hikunpeng.com^
+||hikunpeng.com.cn^
+||hikunpeng.net^
+||hisilicon.com^
+||hisilicon.com.cn^
+||huaweiapaas.com^
+||mindspore.cn^
+||owsgo.com^
+||saasops.tech^
+||teleows.com^

@@ -1,0 +1,7 @@
+! NAME: Discoveryplus
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 3
+||content-ause1-ur-discovery1.uplynk.com^
+||disco-api.com^
+||discoveryplus.com^

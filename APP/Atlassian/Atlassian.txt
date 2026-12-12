@@ -1,0 +1,15 @@
+! NAME: Atlassian
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 11
+||atl-paas.net^
+||atlassian-dev.net^
+||atlassian.com^
+||atlassian.net^
+||bitbucket.io^
+||bitbucket.org^
+||jira.com^
+||ss-inf.net^
+||statuspage.io^
+||trello.com^
+||trellocdn.com^

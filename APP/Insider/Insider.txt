@@ -1,0 +1,20 @@
+! NAME: Insider
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 16
+||businessinsider.co.za^
+||businessinsider.com^
+||businessinsider.com.au^
+||businessinsider.com.pl^
+||businessinsider.de^
+||businessinsider.es^
+||businessinsider.fr^
+||businessinsider.in^
+||businessinsider.jp^
+||businessinsider.mx^
+||businessinsider.my^
+||businessinsider.nl^
+||businessinsider.sg^
+||insider-intelligence.com^
+||insider.com^
+||insiderintelligence.com^

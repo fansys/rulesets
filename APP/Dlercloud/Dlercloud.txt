@@ -1,0 +1,8 @@
+! NAME: Dlercloud
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 4
+||dlercloud.com^
+||dlercloud.me^
+||dlercloud.org^
+||dleris.best^

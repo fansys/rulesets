@@ -1,0 +1,17 @@
+! NAME: CategoryEnterpriseQueryPlatformCn
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 13
+||aiqicha.baidu.com^
+||aiqicha.cn^
+||aiqicha.com^
+||jindidata.com^
+||qcc.com^
+||qichacha.com^
+||qichamao.com^
+||qixin.com^
+||qyyjt.cn^
+||tianyancha.com^
+||x315.com^
+||xcc.cn^
+||xinchacha.com^

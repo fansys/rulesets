@@ -1,0 +1,12 @@
+! NAME: Metabrainz
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 8
+||acousticbrainz.org^
+||bookbrainz.org^
+||coverartarchive.org^
+||critiquebrainz.org^
+||listenbrainz.org^
+||messybrainz.org^
+||metabrainz.org^
+||musicbrainz.org^

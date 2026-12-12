@@ -1,0 +1,15 @@
+! NAME: Mortein
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 11
+||mortein.cn^
+||mortein.co.in^
+||mortein.co.nz^
+||mortein.co.za^
+||mortein.com^
+||mortein.com.au^
+||mortein.com.br^
+||mortein.com.ng^
+||mortein.com.pk^
+||morteincam.com^
+||pifpafarabia.com^
