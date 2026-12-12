@@ -1,0 +1,10 @@
+# NAME: Starplus
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 6
+DOMAIN-SUFFIX,star.api.edge.bamgrid.com
+DOMAIN-SUFFIX,star.connections.edge.bamgrid.com
+DOMAIN-SUFFIX,star.content.edge.bamgrid.com
+DOMAIN-SUFFIX,star.playback.edge.bamgrid.com
+DOMAIN-SUFFIX,starott.com
+DOMAIN-SUFFIX,starplus.com
