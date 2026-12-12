@@ -1,0 +1,9 @@
+! NAME: Buypass
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||buypass-ssl.com^
+||buypass.com^
+||buypass.no^
+||buypass.se^
+||minid.no^

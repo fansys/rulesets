@@ -1,0 +1,8 @@
+! NAME: Reuters
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 4
+||reut.rs^
+||reuters.com^
+||reuters.tv^
+||reutersmedia.net^

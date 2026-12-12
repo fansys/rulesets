@@ -1,0 +1,16 @@
+! NAME: Mindbox
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 12
+||botmechanic.io^
+||ceosummit.ru^
+||mind-box.ru^
+||mindbox-notifications.ru^
+||mindbox.cloud^
+||mindbox.group^
+||mindbox.ru^
+||mindbox.site^
+||mindbox.so^
+||popmechanic.io^
+||popmechanic.ru^
+||summitceo.ru^

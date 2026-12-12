@@ -1,0 +1,10 @@
+! NAME: Archlinux
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||archlinux.de^
+||archlinux.org^
+||archlinux.page^
+||archlinuxarm.org^
+||archlinuxcn.org^
+||pkgbuild.com^

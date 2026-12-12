@@ -1,0 +1,14 @@
+! NAME: CategoryEducationIr
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 10
+||done.ir^
+||faradars.org^
+||git.ir^
+||iranlms.org^
+||learnby.ir^
+||maktabkhooneh.org^
+||melotar.com^
+||newdars.com^
+||toplearn.com^
+||webinarplus.online^

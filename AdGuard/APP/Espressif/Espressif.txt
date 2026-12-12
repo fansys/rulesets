@@ -1,0 +1,11 @@
+! NAME: Espressif
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||esp32.com^
+||esp8266.cn^
+||esp8266.com^
+||esp8266.com.cn^
+||espressif.cn^
+||espressif.com^
+||espressif.com.cn^

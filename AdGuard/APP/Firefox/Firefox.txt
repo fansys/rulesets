@@ -1,0 +1,12 @@
+! NAME: Firefox
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 8
+||mozilla-ohttp.fastly-edge.com^
+||mozilla.map.fastly.net^
+||extendfirefox.com^
+||firefox-portal-detection.com^
+||firefox.com^
+||firefox.hu^
+||firefoxtweetmachine.com^
+||firefoxusercontent.com^

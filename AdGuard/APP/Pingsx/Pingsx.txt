@@ -1,0 +1,6 @@
+! NAME: Pingsx
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 2
+||public-us-pingsx.api.clonoth.com^
+||ping.sx^

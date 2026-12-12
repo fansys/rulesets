@@ -1,0 +1,22 @@
+! NAME: Sohu
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 18
+||17173.com^
+||17173cdn.com^
+||1y.com^
+||1ycdn.com^
+||56.com^
+||56img.com^
+||changyou.com^
+||cy.com^
+||focus-img.cn^
+||focus.cn^
+||itc.cn^
+||kuaizhan.com^
+||playcool.com^
+||sohu^
+||sohu.com^
+||sohucs.com^
+||yeyou.com^
+||yeyoucdn.com^

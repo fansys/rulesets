@@ -1,0 +1,8 @@
+! NAME: Lastfm
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 4
+||lastfm-img.freetls.fastly.net^
+||lastfm.freetls.fastly.net^
+||ws.audioscrobbler.com^
+||last.fm^

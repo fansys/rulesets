@@ -1,0 +1,8 @@
+! NAME: FDroid
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 4
+||f-dro1d.org^
+||f-droid.com^
+||f-droid.org^
+||fdroid.org^

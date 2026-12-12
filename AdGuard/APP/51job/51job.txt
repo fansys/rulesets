@@ -1,0 +1,9 @@
+! NAME: 51job
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||51job.com^
+||51jobcdn.com^
+||yingjiesheng.com^
+||yingjiesheng.net^
+||zhiding.com.cn^

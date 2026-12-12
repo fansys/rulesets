@@ -1,0 +1,19 @@
+! NAME: CategoryWikiCn
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 15
+||app.moegirl.org.cn^
+||storage.moegirl.org.cn^
+||allhistory.com^
+||chaz.fun^
+||fgo.wiki^
+||huijistatic.com^
+||huijiwiki.com^
+||mbalib.com^
+||mcmod.cn^
+||pwsannong.com^
+||qiuwen.wiki^
+||qiuwenbaike.cn^
+||sec-wiki.com^
+||shidianbaike.com^
+||zdic.net^

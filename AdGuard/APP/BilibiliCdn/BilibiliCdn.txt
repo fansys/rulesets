@@ -1,0 +1,18 @@
+! NAME: BilibiliCdn
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 14
+||upos-hz-mirrorakam.akamaized.net^
+||bilicdn1.com^
+||bilicdn2.com^
+||bilicdn3.com^
+||bilicdn4.com^
+||bilicdn5.com^
+||biliimg.com^
+||bilivideo.cn^
+||bilivideo.com^
+||bilivideo.net^
+||hdslb.com^
+||hdslb.org^
+||maoercdn.com^
+||mincdn.com^

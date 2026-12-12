@@ -1,0 +1,8 @@
+! NAME: Snk
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 4
+||snk-corp.co.jp^
+||snk-corp.info^
+||snkesports.com^
+||snkplaymore.info^

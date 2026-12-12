@@ -1,0 +1,10 @@
+! NAME: Wbgames
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||datarouter.apps.netherrealm.com^
+||wb-agora-hydra-file-storage-k1.s3.amazonaws.com^
+||warnerbrosgames.com^
+||wbagora.com^
+||wbgames.com^
+||wbinsights.com^

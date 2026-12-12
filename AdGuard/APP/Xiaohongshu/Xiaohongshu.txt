@@ -1,0 +1,16 @@
+! NAME: Xiaohongshu
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 12
+||askdiandian.com^
+||diandianlife.top^
+||redelight.cn^
+||rednote.com^
+||rednote.com.my^
+||rednotecdn.com^
+||rnote.com^
+||xhscdn.com^
+||xhscdn.net^
+||xhslink.com^
+||xhsrcdn.com^
+||xiaohongshu.com^

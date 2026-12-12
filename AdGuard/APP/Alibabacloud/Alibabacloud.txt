@@ -1,0 +1,13 @@
+! NAME: Alibabacloud
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 9
+||alibabacloud.co.in^
+||alibabacloud.com^
+||alibabacloud.com.au^
+||alibabacloud.com.hk^
+||alibabacloud.com.my^
+||alibabacloud.com.sg^
+||alibabacloud.com.tw^
+||alibabacloudsso.com^
+||alicloud.com^

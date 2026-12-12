@@ -1,0 +1,9 @@
+! NAME: Amd
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||amd.com^
+||amd.com.cn^
+||amdfanstore.com^
+||amdgaming.com^
+||radeon.com^

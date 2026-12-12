@@ -1,0 +1,15 @@
+! NAME: Tesla
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 11
+||solarcity.com^
+||tesla.cn^
+||tesla.com^
+||tesla.com.cn^
+||tesla.services^
+||teslaenergy.services^
+||teslamotors.cn^
+||teslamotors.com^
+||teslamotors.com.cn^
+||teslazta.net^
+||ts.la^

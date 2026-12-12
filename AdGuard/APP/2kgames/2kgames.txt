@@ -1,0 +1,10 @@
+! NAME: 2kgames
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||2k.com^
+||2kcoretech.online^
+||2kct.onl^
+||2kgames.com^
+||2ksports.com^
+||2kweb.online^

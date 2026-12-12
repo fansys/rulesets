@@ -1,0 +1,21 @@
+! NAME: Dmm
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 17
+||api-p.videomarket.jp^
+||bluekai.com^
+||dmm-extension.com^
+||dmm.co.jp^
+||dmm.com^
+||dmmapis.com^
+||dmmrex.com^
+||fanza.jp^
+||fout.jp^
+||gmossp-sp.jp^
+||i-mobile.co.jp^
+||im-apps.net^
+||impact-ad.jp^
+||ladsp.com^
+||microad.co.jp^
+||microad.jp^
+||socdm.com^

@@ -1,0 +1,9 @@
+! NAME: Cabletv
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||cabletv.com.hk^
+||fantv.hk^
+||hkopentv.com^
+||hoy.tv^
+||i-cable.com^

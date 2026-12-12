@@ -1,0 +1,14 @@
+! NAME: Manhuaren
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 10
+||1kkk.com^
+||cdndm5.com^
+||dm5.cn^
+||dm5.com^
+||dm9.com^
+||gmanhua.com^
+||hkmanga.com^
+||manben.com^
+||manbenapi.com^
+||manhuaren.com^

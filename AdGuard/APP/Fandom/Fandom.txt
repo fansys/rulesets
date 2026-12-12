@@ -1,0 +1,16 @@
+! NAME: Fandom
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 12
+||fandom.zendesk.com^
+||cortexrpg.com^
+||cursecdn.com^
+||dndbeyond.com^
+||fanatical.com^
+||fandom.com^
+||futhead.com^
+||gamepedia.com^
+||muthead.com^
+||wikia.com^
+||wikia.nocookie.net^
+||wikia.org^

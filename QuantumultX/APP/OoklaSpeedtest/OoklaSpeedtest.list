@@ -1,0 +1,24 @@
+# NAME: OoklaSpeedtest
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 20
+HOST,www.speedtest.net.cdn.cloudflare.net
+HOST-SUFFIX,cdnst.net
+HOST-SUFFIX,cellmaps.com
+HOST-SUFFIX,ekahau.cloud
+HOST-SUFFIX,ekahau.com
+HOST-SUFFIX,ookla-speedtest-central.hgconair.hgc.com.hk
+HOST-SUFFIX,ookla.com
+HOST-SUFFIX,ooklaserver.net
+HOST-SUFFIX,pingtest.net
+HOST-SUFFIX,speedtest.app
+HOST-SUFFIX,speedtest.cc
+HOST-SUFFIX,speedtest.co
+HOST-SUFFIX,speedtest.ee
+HOST-SUFFIX,speedtest.in
+HOST-SUFFIX,speedtest.me
+HOST-SUFFIX,speedtest.net
+HOST-SUFFIX,speedtest.ng
+HOST-SUFFIX,speedtest.tv
+HOST-SUFFIX,speedtestcustom.com
+HOST-SUFFIX,webtest.net

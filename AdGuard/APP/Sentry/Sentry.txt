@@ -1,0 +1,8 @@
+! NAME: Sentry
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 4
+||getsentry.com^
+||sentry-cdn.com^
+||sentry.dev^
+||sentry.io^

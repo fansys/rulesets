@@ -1,0 +1,11 @@
+# NAME: Gog
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 7
+HOST,gog-cdn-lumen.secure2.footprint.net
+HOST,gog-cdn.akamaized.net
+HOST,gog.qtlglb.com
+HOST-SUFFIX,gog-services.com
+HOST-SUFFIX,gog-statics.com
+HOST-SUFFIX,gog.com
+HOST-SUFFIX,gogalaxy.com

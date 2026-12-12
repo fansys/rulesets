@@ -1,0 +1,10 @@
+# NAME: GoogleTrustServices
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 6
+DOMAIN,clients1.google.com
+DOMAIN,pki-goog.l.google.com
+DOMAIN,pki.google.com
+DOMAIN,preprod-publicca.googleapis.com
+DOMAIN,publicca.googleapis.com
+DOMAIN-SUFFIX,pki.goog

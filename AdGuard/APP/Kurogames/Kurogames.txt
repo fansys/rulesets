@@ -1,0 +1,17 @@
+! NAME: Kurogames
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 13
+||aki-game.com^
+||aki-game.net^
+||aki-game2.com^
+||aki-game2.net^
+||kurobbs.com^
+||kurogame-service.com^
+||kurogame.com^
+||kurogame.net^
+||kurogame.xyz^
+||kurogames-ads.com^
+||kurogames.com^
+||kurogames.net^
+||wutheringwaves.cn^

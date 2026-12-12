@@ -1,0 +1,10 @@
+! NAME: Qingcloud
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||frontwize.com^
+||qingcache.com^
+||qingcloud.com^
+||qingstor.com^
+||routewize.com^
+||yunify.com^

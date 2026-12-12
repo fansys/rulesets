@@ -1,0 +1,7 @@
+! NAME: JetbrainsAi
+! TYPE: AI
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 3
+||grazie.ai^
+||grazie.aws.intellij.net^
+||jetbrains.ai^

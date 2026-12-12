@@ -1,0 +1,13 @@
+# NAME: Theguardian
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 9
+HOST-SUFFIX,dev-guardianapis.com
+HOST-SUFFIX,dev-theguardian.com
+HOST-SUFFIX,gu-web.net
+HOST-SUFFIX,guardianapis.com
+HOST-SUFFIX,guardianapps.co.uk
+HOST-SUFFIX,guim.co.uk
+HOST-SUFFIX,guimcode.co.uk
+HOST-SUFFIX,theguardian.com
+HOST-SUFFIX,theguardiandns.com

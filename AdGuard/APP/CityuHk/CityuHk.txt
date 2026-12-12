@@ -1,0 +1,8 @@
+! NAME: CityuHk
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 4
+||cityu.edu.hk^
+||cityu.hk^
+||xn----fr0b94b15d2ue8q7a1o3e.xn--wcvs22d.xn--j6w193g^
+||xn--uis44a.xn--j6w193g^

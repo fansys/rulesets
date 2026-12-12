@@ -1,0 +1,11 @@
+! NAME: GooglePlay
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||googleplay.com^
+||play-fe.googleapis.com^
+||play-games.googleusercontent.com^
+||play-lh.googleusercontent.com^
+||play.google.com^
+||play.googleapis.com^
+||xn--ngstr-lra8j.com^

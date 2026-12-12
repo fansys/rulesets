@@ -1,0 +1,11 @@
+# NAME: GithubCopilot
+# TYPE: AI
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 7
+HOST,copilot-proxy.githubusercontent.com
+HOST,copilot-telemetry-service.githubusercontent.com
+HOST,copilot-telemetry.githubusercontent.com
+HOST,copilot-workspace.githubnext.com
+HOST,copilotprodattachments.blob.core.windows.net
+HOST,production-copilot-host-westus.webpubsub.azure.com
+HOST-SUFFIX,githubcopilot.com

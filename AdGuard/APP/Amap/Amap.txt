@@ -1,0 +1,15 @@
+! NAME: Amap
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 11
+||a-map.cn^
+||a-map.co^
+||a-map.link^
+||a-map.vip^
+||acloudrender.com^
+||amap.com^
+||amap.net^
+||amapauto.com^
+||anav.com^
+||autonavi.com^
+||gaode.com^

@@ -1,0 +1,18 @@
+! NAME: Wantmedia
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 14
+||benliton.com^
+||chinatimes.com^
+||chinatimes.com.tw^
+||ctee.com.tw^
+||ctitv.com.tw^
+||ctv.com.tw^
+||ctwant.com^
+||infotimes.com.tw^
+||lecoin.cc^
+||loveparents.org^
+||superstation.com.tw^
+||want-media.com^
+||wantblogger.com^
+||zwtvusa.com^

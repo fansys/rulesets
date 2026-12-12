@@ -1,0 +1,11 @@
+! NAME: Copymanga
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||2025copy.com^
+||copy-manga.com^
+||copy20.com^
+||copy2000.online^
+||mangacopy.com^
+||mangafuna.xyz^
+||mangafunb.fun^

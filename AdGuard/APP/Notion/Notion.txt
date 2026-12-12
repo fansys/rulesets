@@ -1,0 +1,11 @@
+! NAME: Notion
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||notion-static.com^
+||notion-status.com^
+||notion.com^
+||notion.new^
+||notion.site^
+||notion.so^
+||notionusercontent.com^

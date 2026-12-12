@@ -1,0 +1,8 @@
+! NAME: Petrochina
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 4
+||95504.net^
+||95504test.com^
+||cnpc.com.cn^
+||petrochina.com.cn^

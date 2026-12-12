@@ -1,0 +1,13 @@
+! NAME: Openstreetmap
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 9
+||openmaps.org^
+||openstreetmap.com^
+||openstreetmap.net^
+||openstreetmap.org^
+||openstreetmaps.org^
+||osm.org^
+||osmfoundation.org^
+||stateofthemap.com^
+||stateofthemap.org^

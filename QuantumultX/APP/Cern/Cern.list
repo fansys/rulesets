@@ -1,0 +1,11 @@
+# NAME: Cern
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 7
+HOST-SUFFIX,ams02.space
+HOST-SUFFIX,cern
+HOST-SUFFIX,cern.ch
+HOST-SUFFIX,cixp.net
+HOST-SUFFIX,dotcernpilot.info
+HOST-SUFFIX,ippog.org
+HOST-SUFFIX,linearcollider.org

@@ -1,0 +1,9 @@
+# NAME: Forza
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 5
+HOST,prodforza.blob.core.windows.net
+HOST-SUFFIX,forza.net
+HOST-SUFFIX,forzamotorsport.net
+HOST-SUFFIX,forzaracingchampionship.com
+HOST-SUFFIX,forzarc.com

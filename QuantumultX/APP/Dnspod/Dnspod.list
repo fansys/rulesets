@@ -1,0 +1,18 @@
+# NAME: Dnspod
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 14
+HOST-SUFFIX,dns.pub
+HOST-SUFFIX,dnsapi.cn
+HOST-SUFFIX,dnspod.cn
+HOST-SUFFIX,dnspod.com
+HOST-SUFFIX,dnspod.com.cn
+HOST-SUFFIX,dnspod.mobi
+HOST-SUFFIX,dnspod.net
+HOST-SUFFIX,dnspod.org
+HOST-SUFFIX,dnsv2.com
+HOST-SUFFIX,dnsv3.com
+HOST-SUFFIX,dnsv4.com
+HOST-SUFFIX,dnsv5.com
+HOST-SUFFIX,doh.pub
+HOST-SUFFIX,dot.pub

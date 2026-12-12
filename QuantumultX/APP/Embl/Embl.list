@@ -1,0 +1,11 @@
+# NAME: Embl
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 7
+HOST-SUFFIX,ebi.ac.uk
+HOST-SUFFIX,embl-hamburg.de
+HOST-SUFFIX,embl.de
+HOST-SUFFIX,embl.fr
+HOST-SUFFIX,embl.it
+HOST-SUFFIX,embl.org
+HOST-SUFFIX,emblstatic.net

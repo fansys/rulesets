@@ -1,0 +1,10 @@
+! NAME: Hinet
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 6
+||cht.com.tw^
+||chtf.org.tw^
+||emome.net^
+||gtlsca.nat.gov.tw^
+||hinet.net^
+||xuite.net^

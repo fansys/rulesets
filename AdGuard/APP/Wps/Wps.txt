@@ -1,0 +1,17 @@
+! NAME: Wps
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 13
+||51dzt.com^
+||docer.com^
+||iciba.com^
+||kdocs.cn^
+||kimxz.com^
+||papocket.com^
+||qwps.cn^
+||wps.cn^
+||wps.com^
+||wpscdn.cn^
+||wpscdn.com^
+||wpsmail.net^
+||wpspdf.cn^

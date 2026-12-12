@@ -1,0 +1,13 @@
+! NAME: Snap
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 9
+||impala-media-production.s3.amazonaws.com^
+||sc-cdn.net^
+||sc-gw.com^
+||sc-static.net^
+||snap-dev.net^
+||snap.com^
+||snapads.com^
+||snapchat.com^
+||snapkit.co^

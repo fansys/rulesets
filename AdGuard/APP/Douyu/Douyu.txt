@@ -1,0 +1,11 @@
+! NAME: Douyu
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||douyu.com^
+||douyu.tv^
+||douyucdn.cn^
+||douyucdn2.cn^
+||douyuscdn.com^
+||douyutv.com^
+||edgesrv.com^

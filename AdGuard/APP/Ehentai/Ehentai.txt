@@ -1,0 +1,12 @@
+! NAME: Ehentai
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 8
+||e-hentai.org^
+||ehgt.org^
+||ehtracker.org^
+||ehwiki.org^
+||exhentai.org^
+||hath.network^
+||hentaiathome.net^
+||hentaiverse.org^

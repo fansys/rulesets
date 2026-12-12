@@ -1,0 +1,11 @@
+! NAME: CategoryAdsIr
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||adivery.com^
+||adivery.ir^
+||kaprila.com^
+||najva.com^
+||sabavision.com^
+||tapsell.ir^
+||yektanet.com^

@@ -1,0 +1,9 @@
+# NAME: Teamviewer
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 5
+HOST,client-teamviewer-com.trafficmanager.net
+HOST,teamviewer.com.cdn.cloudflare.net
+HOST-SUFFIX,teamviewer.cn
+HOST-SUFFIX,teamviewer.com
+HOST-SUFFIX,teamviewer.us

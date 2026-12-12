@@ -1,0 +1,9 @@
+! NAME: Perplexity
+! TYPE: AI
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||ppl-ai-file-upload.s3.amazonaws.com^
+||pplx-res.cloudinary.com^
+||perplexity.ai^
+||perplexity.com^
+||pplx.ai^

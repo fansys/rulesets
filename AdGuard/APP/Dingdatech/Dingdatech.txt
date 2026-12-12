@@ -1,0 +1,9 @@
+! NAME: Dingdatech
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||diiing.cn^
+||dingdachuxing.com^
+||dingdatech.com^
+||jintdev.com^
+||xiangbababus.com^

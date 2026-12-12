@@ -1,0 +1,17 @@
+! NAME: Logitech
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 13
+||logi.com^
+||logicool.co.jp^
+||logicoolg.com^
+||logitech.biz^
+||logitech.com^
+||logitech.com.cn^
+||logitech.fr^
+||logitech.io^
+||logitechg.com^
+||logitechg.com.cn^
+||logitechg.fr^
+||logitechio.com.cn^
+||worldsfastestgamer.net^

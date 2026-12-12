@@ -1,0 +1,11 @@
+! NAME: Pingcap
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 7
+||asktug.com^
+||pingcap.cn^
+||pingcap.com^
+||tidb.ai^
+||tidb.net^
+||tidbcloud.com^
+||tikv.org^

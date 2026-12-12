@@ -1,0 +1,13 @@
+! NAME: Yokaverse
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 9
+||dobest.com^
+||langrenclub.com^
+||sanguosha.cn^
+||sanguosha.com^
+||xhlsgs.com^
+||xinwuji.com^
+||yokagames.com^
+||yokaverse.com^
+||zhuoyou.com^

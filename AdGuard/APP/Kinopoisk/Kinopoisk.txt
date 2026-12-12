@@ -1,0 +1,9 @@
+! NAME: Kinopoisk
+! TYPE: APP
+! UPDATED: 2026-12-12 10:22:38 UTC
+! TOTAL: 5
+||kp-config-smart-tv.akamaized.net^
+||kp-configs-smart-tv.s3.eu-central-1.amazonaws.com^
+||kinopoisk-ru.clstorage.net^
+||kinopoisk.ru^
+||kp.yandex.net^
