@@ -1,0 +1,9 @@
+# NAME: Kinopoisk
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 5
+HOST,kp-config-smart-tv.akamaized.net
+HOST,kp-configs-smart-tv.s3.eu-central-1.amazonaws.com
+HOST-SUFFIX,kinopoisk-ru.clstorage.net
+HOST-SUFFIX,kinopoisk.ru
+HOST-SUFFIX,kp.yandex.net

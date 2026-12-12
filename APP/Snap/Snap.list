@@ -1,0 +1,13 @@
+# NAME: Snap
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 9
+HOST,impala-media-production.s3.amazonaws.com
+HOST-SUFFIX,sc-cdn.net
+HOST-SUFFIX,sc-gw.com
+HOST-SUFFIX,sc-static.net
+HOST-SUFFIX,snap-dev.net
+HOST-SUFFIX,snap.com
+HOST-SUFFIX,snapads.com
+HOST-SUFFIX,snapchat.com
+HOST-SUFFIX,snapkit.co

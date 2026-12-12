@@ -1,0 +1,9 @@
+# NAME: HinetEca
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 5
+HOST-SUFFIX,eca.hinet.net
+HOST-SUFFIX,gtlsca.nat.gov.tw
+HOST-SUFFIX,pki.hinet.net
+HOST-SUFFIX,publicca.hinet.net
+HOST-SUFFIX,tls.hinet.net

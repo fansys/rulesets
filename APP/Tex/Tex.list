@@ -1,0 +1,8 @@
+# NAME: Tex
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 4
+HOST-SUFFIX,ctan.org
+HOST-SUFFIX,latex-project.org
+HOST-SUFFIX,miktex.org
+HOST-SUFFIX,tug.org

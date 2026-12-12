@@ -1,0 +1,11 @@
+# NAME: Rockstar
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 7
+HOST,gamedownloads-rockstargames-com.akamaized.net
+HOST,media-rockstargames-com.akamaized.net
+HOST,videos-rockstargames-com.akamaized.net
+HOST-SUFFIX,rockstargames.com
+HOST-SUFFIX,rockstarnorth.com
+HOST-SUFFIX,rsg.ms
+HOST-SUFFIX,rsg.sc

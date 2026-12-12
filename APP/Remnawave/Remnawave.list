@@ -1,0 +1,9 @@
+# NAME: Remnawave
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 5
+HOST-SUFFIX,docs.rw
+HOST-SUFFIX,log.rw
+HOST-SUFFIX,remna.dev
+HOST-SUFFIX,remna.st
+HOST-SUFFIX,try.rw

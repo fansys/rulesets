@@ -1,0 +1,10 @@
+# NAME: Viu
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 6
+HOST,api.viu.now.com
+HOST,d1k2us671qcoau.cloudfront.net
+HOST,d2anahhhmp1ffz.cloudfront.net
+HOST,dfp6rglgjqszk.cloudfront.net
+HOST-SUFFIX,viu.com
+HOST-SUFFIX,viu.tv

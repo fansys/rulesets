@@ -1,0 +1,9 @@
+# NAME: Gitlab
+# TYPE: APP
+# UPDATED: 2026-12-12 10:22:38 UTC
+# TOTAL: 5
+HOST,gitlab-assets.oss-cn-hongkong.aliyuncs.com
+HOST-SUFFIX,gitlab-static.net
+HOST-SUFFIX,gitlab.com
+HOST-SUFFIX,gitlab.io
+HOST-SUFFIX,gitlab.net
