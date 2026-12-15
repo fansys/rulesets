@@ -18,20 +18,34 @@ V2FLY_DATA_DIR = "upstream/domain-list-community/data"
 # 源头级主力 IP 与去广告源
 CHINA_IP_V4_URL = "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt"
 CHINA_IP_V6_URL = "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt"
-# AdGuard 官方过滤器（Adblock 格式）：按组取域名规则
-# Privacy = 追踪防护(3) + RU Counters(212)；EasyPrivacy 独立成组(118)；
-# Advertising 精选 = EasyList(101) + EasyList China(104) + AdGuard Chinese(224)。
-# Annoyances / Social 暂不接入。AWAvenue 已替换为上述三件套。
+# AdGuard 官方过滤器（Adblock 格式）：按组取域名规则（小而精路线）
+# Hijacking = 安全/恶意/诈骗拦截：Online Malicious(208) + Scam(256) + uBO Badware(257)；
+# Privacy = 经典低误杀追踪/防内网探测：Peter Lowe(204) + URL Tracking(17) + uBO LAN Intrusion(258)；
+# EasyPrivacy 独立成组(118)；
+# Advertising 精选 = EasyList China(104) + AdGuard Chinese(224)（已移除 5 万+ 的 EasyList 101）。
 ADGUARD_FILTER_BASE = "https://filters.adtidy.org/extension/chromium/filters/{}.txt"
 ADGUARD_FILTERS = {
-    "Privacy": [3, 212],
+    "Hijacking": [208, 256, 257],
+    "Privacy": [204, 17, 258],
     "EasyPrivacy": [118],
-    "Advertising": [101, 104, 224],
+    "Advertising": [104, 224],
+}
+# 独立完整版过滤规则集（输出至各客户端根目录，不参与 17 组向下减法，按需订阅）：
+# - HijackingFull = 精简 Hijacking + Phishing(255) + Dandelion Anti-Malware(259)
+# - PrivacyFull = 精简 Privacy + AdGuard Tracking Protection(3) + RU Counters(212)
+# - AdvertisingFull = 精简 Advertising + EasyList(101)
+ADGUARD_FULL_EXTRAS = {
+    "HijackingFull": ("Hijacking", [255, 259]),
+    "PrivacyFull": ("Privacy", [3, 212]),
+    "AdvertisingFull": ("Advertising", [101]),
 }
 
-# 辅助兜底源（补充特定服务 IP 段与大盘兜底）
+# 辅助兜底源（补充特定服务 IP 段、国内劫持/App 隐私追踪与大盘兜底）
 AUX_META_GEOIP = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/{}.list"
+AUX_META_GEOSITE = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/{}.list"
 AUX_LOYALSOLDIER = "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/{}.txt"
+AUX_BLACKMATRIX7_HIJACKING = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Hijacking/Hijacking.list"
+AWAVENUE_URL = "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml"
 
 # 下游仓库细化规则融合字典（同名自动并集融合；新名自动创建独立 APP 规则集）
 DOWNSTREAM_EXTENSIONS = {
@@ -148,8 +162,9 @@ AGGREGATED_GROUPS = [
 
 # 熔断校验阈值（低于此数量判定为上游拉取异常，直接终止并拒绝覆盖线上 release 分支）
 MIN_THRESHOLDS = {
+    "Hijacking": 1000,
     "Advertising": 1000,
-    "Privacy": 500,
+    "Privacy": 1000,
     "EasyPrivacy": 5000,
     "Global": 5000,
     "China": 5000,
@@ -368,6 +383,9 @@ def parse_adblock_lines(text):
     for d in block:
         if ipv4.match(d):
             rules.add(("IP-CIDR", f"{d}/32"))
+            continue
+        # 跳过裸顶级域（如 ||bid^ / ||loan^），避免误封整条 TLD
+        if "." not in d:
             continue
         # 例外：去掉等于例外域名或是其子域的拦截域名
         if d in exc or (parent_suffixes(d) - {d}) & exc:
@@ -614,11 +632,13 @@ def main():
         ("IP-CIDR6", "fc00::/7"),
         ("IP-CIDR6", "fe80::/10"),
     })
-    print(">>> [Step 2] Fetching source IPs, AWAvenue ads, and auxiliary GeoIP...")
+    print(">>> [Step 2] Fetching source IPs, Hijacking, Privacy, and auxiliary GeoIP...")
     aux_tasks = [
         ("ChinaIP", True, CHINA_IP_V4_URL),
         ("ChinaIP", True, CHINA_IP_V6_URL),
-        ("Hijacking", False, AUX_LOYALSOLDIER.format("reject")),
+        ("Hijacking", False, AUX_BLACKMATRIX7_HIJACKING),
+        ("Privacy", False, AWAVENUE_URL),
+        ("Privacy", False, AUX_META_GEOSITE.format("win-spy")),
         ("ChinaDomain", False, AUX_LOYALSOLDIER.format("direct")),
         ("GeolocationNotCN", False, AUX_LOYALSOLDIER.format("proxy")),
         ("Telegram", True, AUX_META_GEOIP.format("telegram")),
@@ -634,22 +654,31 @@ def main():
                 atomic_rules.setdefault(pname, set()).update(parse_aux_lines(fut.result(), is_ip_list=is_ip))
             except Exception as e:
                 print(f"[Warn] Aux source fetch failed ({url}): {e}")
-    # AdGuard 官方过滤器（Adblock 格式）：Privacy / EasyPrivacy / Advertising 三组
+    # AdGuard 官方过滤器（Adblock 格式）：精简四组 + 独立完整版额外过滤器
     print(">>> [Step 2b] Fetching AdGuard filters (Adblock format)...")
     adguard_tasks = []
+    full_extra_rules = {}
     with ThreadPoolExecutor(max_workers=8) as pool:
         for pname, fids in ADGUARD_FILTERS.items():
             for fid in fids:
                 url = ADGUARD_FILTER_BASE.format(fid)
-                adguard_tasks.append((pname, fid, pool.submit(fetch_url, url)))
-        for pname, fid, fut in adguard_tasks:
+                adguard_tasks.append((False, pname, fid, pool.submit(fetch_url, url)))
+        for full_name, (_, fids) in ADGUARD_FULL_EXTRAS.items():
+            for fid in fids:
+                url = ADGUARD_FILTER_BASE.format(fid)
+                adguard_tasks.append((True, full_name, fid, pool.submit(fetch_url, url)))
+        for is_full, target_name, fid, fut in adguard_tasks:
             try:
                 parsed = parse_adblock_lines(fut.result())
-                atomic_rules.setdefault(pname, set()).update(parsed)
-                print(f"  [AdGuard] filter {fid} -> {pname}: {len(parsed)} rules")
+                dest = full_extra_rules if is_full else atomic_rules
+                dest.setdefault(target_name, set()).update(parsed)
+                print(f"  [AdGuard] filter {fid} -> {target_name}: {len(parsed)} rules")
             except Exception as e:
                 print(f"[Warn] AdGuard filter fetch failed ({fid}): {e}")
-    # 将 v2fly 的 CategoryAdsAll 合并入 Advertising 主力广告集
+    # 将 v2fly 对应原子集并入聚合主力组：
+    # CategoryHttpdnsCn -> Hijacking；CategoryTelemetry -> Privacy；CategoryAdsAll -> Advertising
+    atomic_rules.setdefault("Hijacking", set()).update(atomic_rules.get("CategoryHttpdnsCn", set()))
+    atomic_rules.setdefault("Privacy", set()).update(atomic_rules.get("CategoryTelemetry", set()))
     atomic_rules.setdefault("Advertising", set()).update(atomic_rules.get("CategoryAdsAll", set()))
     print(">>> [Step 3] Merging downstream fine-grained rulesets...")
     downstream_tasks = []
@@ -794,6 +823,31 @@ def main():
         ip_asn_cnt = len(merged) - domain_cnt
         print(f"  [{idx:02d}] {group_name:<12} -> Total: {len(merged):<6} (Domain: {domain_cnt}, IP/ASN: {ip_asn_cnt})")
         stats_md.append(f"| {idx} | **{group_name}** | {len(merged)} | {domain_cnt} | {ip_asn_cnt} |")
+
+    print(">>> [Step 5b] Building standalone Full rulesets at client root...")
+    stats_md.extend([
+        "",
+        "## 独立完整版规则集（客户端根目录，不参与 17 组互斥减法）",
+        "",
+        "| 规则集名称 | 基础组 | 规则总条数 | 域名条数 | IP / ASN 条数 |",
+        "| :--- | :--- | :---: | :---: | :---: |",
+    ])
+    for full_name, (base_name, _) in ADGUARD_FULL_EXTRAS.items():
+        merged = set(atomic_raw.get(base_name, set())) | custom_agg.get(base_name, set()) | full_extra_rules.get(full_name, set())
+        if base_name == "Advertising":
+            merged -= allow_list
+        merged -= protected_direct
+        merged = optimize_rules(merged)
+        if base_name in MIN_THRESHOLDS and len(merged) < MIN_THRESHOLDS[base_name]:
+            raise RuntimeError(
+                f"[CRITICAL] 熔断触发：{full_name} 最终规则数仅为 {len(merged)}，低于安全阈值 {MIN_THRESHOLDS[base_name]}！"
+            )
+        write_client_files("Full", full_name, merged, build_time)
+        domain_cnt = sum(1 for r in merged if r[0].startswith("DOMAIN"))
+        ip_asn_cnt = len(merged) - domain_cnt
+        print(f"  [Full] {full_name:<15} -> Total: {len(merged):<6} (Domain: {domain_cnt}, IP/ASN: {ip_asn_cnt})")
+        stats_md.append(f"| **{full_name}** | {base_name} | {len(merged)} | {domain_cnt} | {ip_asn_cnt} |")
+
     with open("dist/README.md", "w", encoding="utf-8") as f:
         f.write("\n".join(stats_md) + "\n")
     print(">>> [SUCCESS] All rulesets built successfully!")
