@@ -20,13 +20,13 @@ CHINA_IP_V4_URL = "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/
 CHINA_IP_V6_URL = "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt"
 # AdGuard 官方过滤器（Adblock 格式）：按组取域名规则（小而精路线）
 # Hijacking = 安全/恶意/诈骗拦截：Online Malicious(208) + Scam(256) + uBO Badware(257)；
-# Privacy = 经典低误杀追踪/防内网探测：Peter Lowe(204) + URL Tracking(17) + uBO LAN Intrusion(258)；
+# Privacy = 经典低误杀追踪：Peter Lowe(204)（已剔除仅做参数/Cookie/局部修饰的 17/258）；
 # EasyPrivacy 独立成组(118)；
 # Advertising 精选 = EasyList China(104) + AdGuard Chinese(224)（已移除 5 万+ 的 EasyList 101）。
 ADGUARD_FILTER_BASE = "https://filters.adtidy.org/extension/chromium/filters/{}.txt"
 ADGUARD_FILTERS = {
     "Hijacking": [208, 256, 257],
-    "Privacy": [204, 17, 258],
+    "Privacy": [204],
     "EasyPrivacy": [118],
     "Advertising": [104, 224],
 }
@@ -361,23 +361,32 @@ def parse_aux_lines(text, is_ip_list=False):
 
 def parse_adblock_lines(text):
     """将 AdGuard 过滤器（Adblock 格式）转为 (RULE_TYPE, VALUE) 元组集合。
-    只取 ||域名^ 拦截规则；@@||域名^ 全局例外从拦截集里减去（带 $domain=
-    限定的站内例外不全局删）；路径规则（||域名/路径）、正则、化妆规则略过；
-    IP 字面量转 IP-CIDR/32。返回格式与 parse_aux_lines 一致。"""
+    仅接受无条件整域拦截/放行（无 $ 修饰符，或全部修饰符均属于整域级
+    all/document/doc/important）；带 $removeparam/$cookie/$third-party/
+    $domain=/$script/$popup 等页面或参数级修饰符的规则一律跳过，避免将
+    局部/参数改写规则误转为全局域名拦截（如 ||www.baidu.com^$removeparam=...）。
+    路径规则、正则、化妆规则略过；IP 字面量转 IP-CIDR/32。"""
+    allowed_global_opts = {"all", "document", "doc", "important"}
     block, exc = set(), set()
     ipv4 = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
+
+    def is_global_rule(opts_str):
+        if not opts_str:
+            return True
+        opts = {o.strip().lower() for o in opts_str.split(",") if o.strip()}
+        return bool(opts) and opts <= allowed_global_opts
+
     for raw_line in text.splitlines():
         line = raw_line.strip()
         if not line or line.startswith(("!", "[", "#")):
             continue
         if line.startswith("@@"):
-            # 只有无 $domain= 限定的例外才是全局放行
-            m = re.match(r"^@@\|\|([A-Za-z0-9._-]+)\^(?:$|\$)", line)
-            if m and "$domain=" not in line:
+            m = re.match(r"^@@\|\|([A-Za-z0-9._-]+)\^(?:\$(.+))?$", line)
+            if m and is_global_rule(m.group(2)):
                 exc.add(m.group(1).lower())
             continue
-        m = re.match(r"^\|\|([A-Za-z0-9._-]+)\^(?:$|\$)", line)
-        if m:
+        m = re.match(r"^\|\|([A-Za-z0-9._-]+)\^(?:\$(.+))?$", line)
+        if m and is_global_rule(m.group(2)):
             block.add(m.group(1).lower())
     rules = set()
     for d in block:
