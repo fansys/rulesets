@@ -1,0 +1,23 @@
+! NAME: Oracle
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 19
+||addthis.com^
+||addthiscdn.com^
+||addthisedge.com^
+||ateam-oracle.com^
+||bronto.com^
+||covid19-rx.org^
+||covid19rx.org^
+||custhelp.com^
+||java^
+||java.com^
+||java.net^
+||oracle^
+||oracle.com^
+||oraclecloud.com^
+||oraclefoundation.org^
+||oracleimg.com^
+||oracleinfinity.io^
+||sun.com^
+||virtualbox.org^

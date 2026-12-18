@@ -1,0 +1,12 @@
+! NAME: Farfetch
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 8
+||farfetch-apps.com^
+||farfetch-contents.com^
+||farfetch.cn^
+||farfetch.com^
+||farfetch.com.cn^
+||farfetch.net^
+||farfetch.net.cn^
+||fflnk.net^

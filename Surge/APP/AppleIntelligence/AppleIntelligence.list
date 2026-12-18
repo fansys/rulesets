@@ -1,0 +1,9 @@
+# NAME: AppleIntelligence
+# TYPE: APP
+# UPDATED: 2026-12-18 23:14:25 UTC
+# TOTAL: 5
+DOMAIN,apple-relay.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,apple-relay.mask.apple-dns.net
+DOMAIN,gspe1-ssl.ls.apple.com

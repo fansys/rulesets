@@ -1,0 +1,8 @@
+# NAME: Onekey
+# TYPE: APP
+# UPDATED: 2026-12-18 23:14:25 UTC
+# TOTAL: 4
+HOST,onekey.zendesk.com
+HOST-SUFFIX,onekey-asset.com
+HOST-SUFFIX,onekey.so
+HOST-SUFFIX,onekeycn.com

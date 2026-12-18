@@ -1,0 +1,7 @@
+# NAME: Tailscale
+# TYPE: APP
+# UPDATED: 2026-12-18 23:14:25 UTC
+# TOTAL: 3
+DOMAIN-SUFFIX,tailscale.com
+DOMAIN-SUFFIX,tailscale.io
+DOMAIN-SUFFIX,ts.net

@@ -1,0 +1,15 @@
+! NAME: Ngrok
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 11
+||equinox.io^
+||ngrok-agent.com^
+||ngrok-free.app^
+||ngrok-free.dev^
+||ngrok-free.pizza^
+||ngrok.app^
+||ngrok.com^
+||ngrok.dev^
+||ngrok.io^
+||ngrok.pizza^
+||ngrok.pro^

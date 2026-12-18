@@ -1,0 +1,16 @@
+! NAME: Reddit
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 12
+||redd.it^
+||reddit.app.link^
+||reddit.com^
+||reddit.map.fastly.net^
+||redditblog.com^
+||reddithelp.com^
+||redditinc.com^
+||redditmail.com^
+||redditmedia.com^
+||redditspace.com^
+||redditstatic.com^
+||redditstatus.com^

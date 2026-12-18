@@ -1,0 +1,9 @@
+# NAME: Springer
+# TYPE: APP
+# UPDATED: 2026-12-18 23:14:25 UTC
+# TOTAL: 5
+HOST-SUFFIX,apress.com
+HOST-SUFFIX,springer.com
+HOST-SUFFIX,springerlink.com
+HOST-SUFFIX,springernature.com
+HOST-SUFFIX,wkap.nl

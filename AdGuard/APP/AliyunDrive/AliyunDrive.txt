@@ -1,0 +1,9 @@
+! NAME: AliyunDrive
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 5
+||alipan.com^
+||aliyundrive.cloud^
+||aliyundrive.com^
+||aliyundrive.net^
+||yunpan.aliyun.com^

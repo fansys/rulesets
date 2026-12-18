@@ -1,0 +1,12 @@
+! NAME: CategoryRemoteControl
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 8
+||client-teamviewer-com.trafficmanager.net^
+||teamviewer.com.cdn.cloudflare.net^
+||anydesk.com^
+||nomachine.com^
+||rustdesk.com^
+||teamviewer.cn^
+||teamviewer.com^
+||teamviewer.us^

@@ -1,0 +1,14 @@
+! NAME: Niconico
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 10
+||nico^
+||nico.ms^
+||nicochannel.jp^
+||nicodic.jp^
+||nicomanga.jp^
+||niconico.com^
+||nicoseiga.jp^
+||nicovideo.jp^
+||nimg.jp^
+||simg.jp^

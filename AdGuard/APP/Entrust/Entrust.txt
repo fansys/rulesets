@@ -1,0 +1,13 @@
+! NAME: Entrust
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 9
+||affirmtrust.com^
+||atos.net^
+||certificat2.com^
+||entrust.cn^
+||entrust.com^
+||entrust.net^
+||entrustdatacard.com^
+||myatos.net^
+||trendmicro.com^

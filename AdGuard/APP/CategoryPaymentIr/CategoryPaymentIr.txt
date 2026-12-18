@@ -1,0 +1,21 @@
+! NAME: CategoryPaymentIr
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 17
+||asanpardakht.com^
+||asanpardakht.net^
+||behpardakht.com^
+||bitbarg.me^
+||iranicard.ir^
+||mydigipay.com^
+||pay.ir^
+||payping.ir^
+||pec.ir^
+||pep.co.ir^
+||sadadpsp.ir^
+||sep.ir^
+||shaparak.ir^
+||vandar.app^
+||vandar.io^
+||weswap.digital^
+||zarinpal.com^

@@ -1,0 +1,10 @@
+! NAME: Roku
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 6
+||fandango.com^
+||mgo-images.com^
+||mgo.com^
+||ravm.tv^
+||roku.com^
+||rokutime.com^

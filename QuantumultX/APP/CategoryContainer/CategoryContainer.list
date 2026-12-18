@@ -1,0 +1,13 @@
+# NAME: CategoryContainer
+# TYPE: APP
+# UPDATED: 2026-12-18 23:14:25 UTC
+# TOTAL: 9
+HOST-SUFFIX,azurecr.io
+HOST-SUFFIX,docker.io
+HOST-SUFFIX,ecr.aws
+HOST-SUFFIX,gcr.io
+HOST-SUFFIX,ghcr.io
+HOST-SUFFIX,mcr.microsoft.com
+HOST-SUFFIX,quay.io
+HOST-SUFFIX,registry.gitlab.com
+HOST-SUFFIX,registry.k8s.io

@@ -1,0 +1,12 @@
+! NAME: Shopify
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 8
+||myshopify.com^
+||shop.app^
+||shopify.com^
+||shopify.dev^
+||shopifycdn.com^
+||shopifycloud.com^
+||shopifystatus.com^
+||shopifysvc.com^

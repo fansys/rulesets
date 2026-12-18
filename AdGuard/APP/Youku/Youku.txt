@@ -1,0 +1,14 @@
+! NAME: Youku
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 10
+||ykimg.alicdn.com^
+||9xsecndns.cn^
+||kumiao.com^
+||soku.com^
+||tudou.com^
+||ykimg.com^
+||youku.com^
+||youku.tv^
+||youkuhonor.com^
+||youkuplay.com^

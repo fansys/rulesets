@@ -1,0 +1,15 @@
+! NAME: CategorySocialMediaIr
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 11
+||bale.ai^
+||eitaa.com^
+||eitaa.ir^
+||gap.im^
+||gaplication.com^
+||mizito.ir^
+||niniban.com^
+||ninisite.com^
+||rubika.ir^
+||splus.ir^
+||virasty.com^

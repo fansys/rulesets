@@ -1,0 +1,9 @@
+# NAME: Amp
+# TYPE: APP
+# UPDATED: 2026-12-18 23:14:25 UTC
+# TOTAL: 5
+HOST,amp.akamaized.net
+HOST-SUFFIX,amp.dev
+HOST-SUFFIX,ampproject.com
+HOST-SUFFIX,ampproject.net
+HOST-SUFFIX,ampproject.org

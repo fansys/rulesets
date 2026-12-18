@@ -1,0 +1,9 @@
+! NAME: Bahamut
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 5
+||gamer-cds.cdn.hinet.net^
+||gamer2-cds.cdn.hinet.net^
+||bahamut.akamaized.net^
+||bahamut.com.tw^
+||gamer.com.tw^

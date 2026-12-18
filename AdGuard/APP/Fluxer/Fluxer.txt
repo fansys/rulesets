@@ -1,0 +1,15 @@
+! NAME: Fluxer
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 11
+||fluxer.app^
+||fluxer.com^
+||fluxer.dev^
+||fluxer.gg^
+||fluxer.gift^
+||fluxer.media^
+||fluxer.tools^
+||fluxerapp.com^
+||fluxerstatic.com^
+||fluxerstatus.com^
+||fluxerusercontent.com^

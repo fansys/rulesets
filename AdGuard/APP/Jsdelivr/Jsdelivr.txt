@@ -1,0 +1,7 @@
+! NAME: Jsdelivr
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 3
+||esm.run^
+||jsdelivr.com^
+||jsdelivr.net^

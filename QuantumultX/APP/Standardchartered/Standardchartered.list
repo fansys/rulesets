@@ -1,0 +1,8 @@
+# NAME: Standardchartered
+# TYPE: APP
+# UPDATED: 2026-12-18 23:14:25 UTC
+# TOTAL: 4
+HOST,standchartbank.sc.omtrdc.net
+HOST,standchartbank.tt.omtrdc.net
+HOST-SUFFIX,sc.com
+HOST-SUFFIX,standardchartered.com

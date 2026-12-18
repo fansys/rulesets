@@ -1,0 +1,7 @@
+! NAME: V2ray
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 3
+||v2fly.org^
+||v2ray.com^
+||v2ray.cool^

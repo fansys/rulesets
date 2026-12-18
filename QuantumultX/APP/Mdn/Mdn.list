@@ -1,0 +1,13 @@
+# NAME: Mdn
+# TYPE: APP
+# UPDATED: 2026-12-18 23:14:25 UTC
+# TOTAL: 9
+HOST,mdn.mozillademos.org
+HOST-SUFFIX,developer.allizom.org
+HOST-SUFFIX,developer.mozilla.org
+HOST-SUFFIX,mdn.allizom.net
+HOST-SUFFIX,mdn.dev
+HOST-SUFFIX,mdn.mozilla.net
+HOST-SUFFIX,mdn.mozit.cloud
+HOST-SUFFIX,mdnplay.dev
+HOST-SUFFIX,mdnyalp.dev

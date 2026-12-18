@@ -1,0 +1,15 @@
+! NAME: CategoryForumsRu
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 11
+||dtf.ru^
+||joyreactor.cc^
+||opennet.dev^
+||opennet.ru^
+||pikabu.ru^
+||prodota.ru^
+||tischenko.su^
+||vc.ru^
+||yap.ru^
+||yapfiles.ru^
+||yaplakal.com^

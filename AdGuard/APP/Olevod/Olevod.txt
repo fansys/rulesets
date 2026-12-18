@@ -1,0 +1,13 @@
+! NAME: Olevod
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 9
+||haiwaikan.com^
+||iole.tv^
+||olehd.com^
+||olelive.com^
+||olemovienews.com^
+||olevod.com^
+||olevod.io^
+||olevod.tv^
+||olevodtv.com^

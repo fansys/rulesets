@@ -1,0 +1,8 @@
+! NAME: Swift
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 4
+||appleswift.com^
+||swift.org^
+||swiftui.cn^
+||swiftui.com.cn^

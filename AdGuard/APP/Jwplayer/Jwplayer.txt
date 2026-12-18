@@ -1,0 +1,10 @@
+! NAME: Jwplayer
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 6
+||jwpcdn.com^
+||jwplatform.com^
+||jwplayer.com^
+||jwpltx.com^
+||jwpsrv.com^
+||longtailvideo.com^

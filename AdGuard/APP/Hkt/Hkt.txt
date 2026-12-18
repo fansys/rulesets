@@ -1,0 +1,17 @@
+! NAME: Hkt
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 13
+||1010.com.hk^
+||esmarthealth.com^
+||hkcsl.com^
+||hkt^
+||hkt-enterprise.com^
+||hkt-eye.com^
+||hkt.com^
+||hkteducation.com^
+||hktpremier.com^
+||hktshop.com^
+||netvigator.com^
+||theclub.com.hk^
+||uhub.com^

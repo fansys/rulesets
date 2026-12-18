@@ -1,0 +1,12 @@
+! NAME: Hisense
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 8
+||hisense-home.com^
+||hisense.com^
+||hisensehitachi.com^
+||hisensekf.com^
+||hismarttv.com^
+||juhaokan.org^
+||ronshen.com.cn^
+||vidda.tv^

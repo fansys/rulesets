@@ -1,0 +1,13 @@
+! NAME: Mdn
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 9
+||mdn.mozillademos.org^
+||developer.allizom.org^
+||developer.mozilla.org^
+||mdn.allizom.net^
+||mdn.dev^
+||mdn.mozilla.net^
+||mdn.mozit.cloud^
+||mdnplay.dev^
+||mdnyalp.dev^

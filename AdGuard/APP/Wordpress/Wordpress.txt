@@ -1,0 +1,14 @@
+! NAME: Wordpress
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 10
+||videopress.com^
+||w.org^
+||wordcamp.org^
+||wordpress.com^
+||wordpress.net^
+||wordpress.org^
+||wordpress.tv^
+||wp-themes.com^
+||wp.com^
+||wpvip.com^

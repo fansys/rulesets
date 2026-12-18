@@ -1,0 +1,10 @@
+! NAME: Viber
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 6
+||s-bid.rmp.rakuten.com^
+||vbcdn.com^
+||vbcdn.net^
+||viber.co^
+||viber.com^
+||viber.me^
