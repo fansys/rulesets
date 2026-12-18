@@ -1,0 +1,16 @@
+! NAME: Otpbank
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 12
+||ckb.me^
+||dskbank.bg^
+||ipotekabank.uz^
+||mobiasbanca.md^
+||otpbank.al^
+||otpbank.com.ua^
+||otpbank.hu^
+||otpbank.ru^
+||otpbanka.hr^
+||otpbanka.rs^
+||otpbanka.si^
+||otpgroup.info^

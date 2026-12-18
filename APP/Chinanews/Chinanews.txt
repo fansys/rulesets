@@ -1,0 +1,13 @@
+! NAME: Chinanews
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 9
+||chinanews.com^
+||chinanews.com.cn^
+||chinaqw.com^
+||cns.com.cn^
+||cnsimg.net^
+||ecns.cn^
+||inewsweek.cn^
+||jwview.com^
+||xinmeng.info^

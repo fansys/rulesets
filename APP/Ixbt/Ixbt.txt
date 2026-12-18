@@ -1,0 +1,13 @@
+! NAME: Ixbt
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 9
+||ixbt.com^
+||ixbt.games^
+||ixbt.market^
+||ixbt.media^
+||ixbt.pro^
+||ixbt.ru^
+||ixbt.shop^
+||ixbt.site^
+||ixbt.video^

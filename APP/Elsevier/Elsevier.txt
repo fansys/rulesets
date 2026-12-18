@@ -1,0 +1,18 @@
+! NAME: Elsevier
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 14
+||cell.com^
+||clinicalkey.com^
+||els-cdn.com^
+||elsevier-ae.com^
+||elsevier.com^
+||elsevier.io^
+||engineeringvillage.com^
+||evise.com^
+||fundinginstitutional.com^
+||knovel.com^
+||mendeley.com^
+||reaxys.com^
+||scival.com^
+||scopus.com^

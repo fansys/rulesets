@@ -1,0 +1,12 @@
+! NAME: Vivo
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 8
+||blueos.com.cn^
+||budingscan.com^
+||iqoo.com^
+||vivo.cn^
+||vivo.com^
+||vivo.com.cn^
+||vivoglobal.com^
+||vvstc.com^

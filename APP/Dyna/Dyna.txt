@@ -1,0 +1,9 @@
+! NAME: Dyna
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 5
+||dynacw.co.jp^
+||dynacw.com^
+||dynacw.com.cn^
+||dynacw.com.hk^
+||dynacw.com.tw^

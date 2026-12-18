@@ -1,0 +1,15 @@
+! NAME: Espn
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 11
+||espn.api.edge.bamgrid.com^
+||espn.hb.omtrdc.net^
+||espndotcom.tt.omtrdc.net^
+||dtci.co^
+||dtci.technology^
+||espn.co.uk^
+||espn.com^
+||espn.net^
+||espncdn.com^
+||espnqa.com^
+||watchespn.com^

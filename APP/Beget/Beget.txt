@@ -1,0 +1,18 @@
+! NAME: Beget
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 14
+||beget.app^
+||beget.cloud^
+||beget.com^
+||beget.de^
+||beget.email^
+||beget.hosting^
+||beget.pro^
+||beget.ru^
+||beget.tech^
+||begetcdn.cloud^
+||beserver.ru^
+||bget.ru^
+||sprut.io^
+||xn--90aefb9d.xn--p1ai^

@@ -1,0 +1,13 @@
+! NAME: Cainiao
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 9
+||56xiniao.com^
+||cainiao-inc.com^
+||cainiao.com^
+||cainiao.com.cn^
+||cainiaoyizhan.com^
+||danniao.com^
+||dianwoda.cn^
+||dianwoda.com^
+||guoguo-app.com^

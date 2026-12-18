@@ -1,0 +1,16 @@
+! NAME: Anker
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 12
+||anker-in.com^
+||anker.com^
+||anker.com.cn^
+||ankersolix.com^
+||ankerwork.cn^
+||eufy.com^
+||eufycn.com^
+||eufylife.com^
+||eufymake.com^
+||eufymake.com.cn^
+||soundcore.com^
+||soundcore.com.cn^

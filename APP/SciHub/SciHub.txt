@@ -1,0 +1,10 @@
+! NAME: SciHub
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 6
+||sci-hub.ee^
+||sci-hub.it.nf^
+||sci-hub.mksa.top^
+||sci-hub.se^
+||sci-hub.st^
+||sci.hubg.org^

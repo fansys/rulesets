@@ -1,0 +1,12 @@
+! NAME: Mucinex
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 8
+||mucinex.ca^
+||mucinex.cn^
+||mucinex.co.nz^
+||mucinex.com^
+||mucinex.com.cn^
+||mucinex.net^
+||mucinex.tv^
+||mucinexprofessional.com^

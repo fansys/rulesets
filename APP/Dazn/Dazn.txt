@@ -1,0 +1,12 @@
+! NAME: Dazn
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 8
+||dazn-api.com^
+||dazn.com^
+||dazndn.com^
+||daznfeeds.com^
+||daznplayer.com^
+||daznservices.com^
+||indazn.com^
+||indaznlab.com^

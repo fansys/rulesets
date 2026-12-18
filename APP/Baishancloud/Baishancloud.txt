@@ -1,0 +1,13 @@
+! NAME: Baishancloud
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 9
+||baishan.com^
+||baishancdnx.cn^
+||baishancloud.com^
+||bsclink.cn^
+||qingcdn.com^
+||saxyit.com^
+||trpcdn.com^
+||trpcdn.net^
+||yundun.com^

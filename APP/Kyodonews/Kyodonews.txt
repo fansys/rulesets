@@ -1,0 +1,13 @@
+! NAME: Kyodonews
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 9
+||47gyosei.jp^
+||47news.jp^
+||kyodo-d.info^
+||kyodo-d.jp^
+||kyodoimages.jp^
+||kyodonews.jp^
+||kyodonews.net^
+||newsmart.jp^
+||nna.jp^

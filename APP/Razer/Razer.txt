@@ -1,0 +1,13 @@
+! NAME: Razer
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 9
+||razer.com^
+||razerapi.com^
+||razerofficial.com^
+||razersupport.com^
+||razersynapse.com^
+||razerzone.com^
+||razerzone.jp^
+||respawnbyrazer.com^
+||rzr.to^

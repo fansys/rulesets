@@ -1,0 +1,7 @@
+! NAME: 5ch
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 3
+||2ch.net^
+||5ch.io^
+||5ch.net^

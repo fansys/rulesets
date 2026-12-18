@@ -1,0 +1,13 @@
+! NAME: Eleme
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 9
+||doservice.com^
+||ele.me^
+||ele.to^
+||eleme.cn^
+||eleme.io^
+||elemecdn.cn^
+||elemecdn.com^
+||elenet.me^
+||fengniaojipei.net^

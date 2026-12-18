@@ -1,0 +1,9 @@
+! NAME: Kodik
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 5
+||kodik-storage.com^
+||kodik.biz^
+||kodik.cc^
+||kodik.info^
+||kodikplayer.com^

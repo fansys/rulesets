@@ -1,0 +1,15 @@
+! NAME: Bitrix
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 11
+||1c-bitrix.ru^
+||bitrix.info^
+||bitrix24.com^
+||bitrix24.net^
+||bitrix24.ru^
+||bitrix24.tech^
+||bitrix24public.com^
+||bitrix24shop.ru^
+||bitrix24site.ru^
+||bitrixphone.com^
+||bitrixsoft.com^

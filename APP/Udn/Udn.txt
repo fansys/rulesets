@@ -1,0 +1,8 @@
+! NAME: Udn
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 4
+||udn.com^
+||udn.com.tw^
+||udndata.com^
+||udnfunlife.com^

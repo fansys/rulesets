@@ -1,0 +1,20 @@
+! NAME: Thelinuxfoundation
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 16
+||amp.akamaized.net^
+||amp.dev^
+||ampproject.com^
+||ampproject.net^
+||ampproject.org^
+||electronjs.org^
+||jquery.com^
+||jquerymobile.com^
+||jqueryui.com^
+||kernel.org^
+||lfai.foundation^
+||linux.org^
+||linuxfoundation.org^
+||mochajs.org^
+||nodejs.org^
+||openjsf.org^

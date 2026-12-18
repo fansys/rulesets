@@ -1,0 +1,13 @@
+! NAME: Theguardian
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 9
+||dev-guardianapis.com^
+||dev-theguardian.com^
+||gu-web.net^
+||guardianapis.com^
+||guardianapps.co.uk^
+||guim.co.uk^
+||guimcode.co.uk^
+||theguardian.com^
+||theguardiandns.com^

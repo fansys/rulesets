@@ -1,0 +1,12 @@
+! NAME: Cnblogs
+! TYPE: APP
+! UPDATED: 2026-12-18 23:14:25 UTC
+! TOTAL: 8
+||blogjava.net^
+||cnblogs.com^
+||cnblogs.vip^
+||cnitblog.com^
+||cnweblog.com^
+||cppblog.com^
+||phpweblog.net^
+||teachblog.net^
