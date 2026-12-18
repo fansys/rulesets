@@ -1,0 +1,12 @@
+# NAME: Hikvision
+# TYPE: APP
+# UPDATED: 2026-12-18 23:14:25 UTC
+# TOTAL: 8
+HOST-SUFFIX,eziot.com
+HOST-SUFFIX,ezviz.com
+HOST-SUFFIX,hik-cloud.com
+HOST-SUFFIX,hik-express.com
+HOST-SUFFIX,hikiot.com
+HOST-SUFFIX,hikmall.com
+HOST-SUFFIX,hikvision.com
+HOST-SUFFIX,ys7.com

@@ -1,0 +1,12 @@
+# NAME: AppleTVPlus
+# TYPE: APP
+# UPDATED: 2026-12-18 23:14:25 UTC
+# TOTAL: 8
+HOST,apple-tv-plus-press.apple.com
+HOST,hls-amt.itunes.apple.com
+HOST,hls.itunes.apple.com
+HOST,np-edge.itunes.apple.com
+HOST,play-edge.itunes.apple.com
+HOST,tv.applemusic.com
+HOST,uts-api.itunes.apple.com
+HOST-SUFFIX,tv.apple.com
