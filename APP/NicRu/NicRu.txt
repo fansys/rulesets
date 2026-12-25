@@ -1,0 +1,8 @@
+! NAME: NicRu
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 4
+||nic.ru^
+||nichost.ru^
+||r01.ru^
+||sweb.ru^

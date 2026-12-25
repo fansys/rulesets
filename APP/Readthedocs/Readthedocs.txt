@@ -1,0 +1,8 @@
+! NAME: Readthedocs
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 4
+||readthedocs-hosted.com^
+||readthedocs.com^
+||readthedocs.io^
+||readthedocs.org^

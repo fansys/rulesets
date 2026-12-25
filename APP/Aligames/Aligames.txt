@@ -1,0 +1,9 @@
+! NAME: Aligames
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 5
+||9game.cn^
+||aligames.com^
+||jiaoyimao.cn^
+||jiaoyimao.com^
+||lingxigames.com^

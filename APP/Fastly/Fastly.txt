@@ -1,0 +1,13 @@
+! NAME: Fastly
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 9
+||fastly-edge.com^
+||fastly-insights.com^
+||fastly-terrarium.com^
+||fastly.com^
+||fastly.io^
+||fastly.net^
+||fastlydns.net^
+||fastlylabs.com^
+||fastlylb.net^

@@ -1,0 +1,15 @@
+! NAME: Shuqi
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 11
+||11222.cn^
+||aliwx.com.cn^
+||aliwx.net^
+||ishuqi.com^
+||newstjk.com^
+||shuqi.com^
+||shuqiapi.com^
+||shuqiread.com^
+||shuqireader.com^
+||shuqistat.com^
+||sqreader.com^

@@ -1,0 +1,12 @@
+! NAME: Muji
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 8
+||muji.com^
+||muji.com.cn^
+||muji.com.hk^
+||muji.eu^
+||muji.net^
+||muji.tw^
+||muji.us^
+||mujikorea.net^

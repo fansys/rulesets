@@ -1,0 +1,8 @@
+! NAME: Standardchartered
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 4
+||standchartbank.sc.omtrdc.net^
+||standchartbank.tt.omtrdc.net^
+||sc.com^
+||standardchartered.com^

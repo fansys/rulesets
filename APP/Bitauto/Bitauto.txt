@@ -1,0 +1,9 @@
+! NAME: Bitauto
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 5
+||bitauto.com^
+||bitautoimg.com^
+||cheyisou.com^
+||yccdn.com^
+||yiche.com^

@@ -1,0 +1,15 @@
+! NAME: Pixiv
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 11
+||ads-pixiv.net^
+||booth.pm^
+||fanbox.cc^
+||pixiv-recommend.net^
+||pixiv.co.jp^
+||pixiv.help^
+||pixiv.me^
+||pixiv.net^
+||pixiv.org^
+||pixivision.net^
+||pximg.net^

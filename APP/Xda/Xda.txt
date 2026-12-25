@@ -1,0 +1,8 @@
+! NAME: Xda
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 4
+||xda-cdn.com^
+||xda-developers.com^
+||xdaforums.com^
+||xdaimages.com^

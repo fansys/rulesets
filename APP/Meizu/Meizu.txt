@@ -1,0 +1,10 @@
+! NAME: Meizu
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 6
+||flyme.cn^
+||flyme.com^
+||flymeauto.com^
+||meizu.cn^
+||meizu.com^
+||mzres.com^

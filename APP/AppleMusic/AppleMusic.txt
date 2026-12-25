@@ -1,0 +1,16 @@
+! NAME: AppleMusic
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 12
+||amp-api-edge.media.apple.com^
+||applemusic.berlin^
+||applemusic.co^
+||applemusic.com^
+||applemusic.com.au^
+||applemusic.hamburg^
+||applemusic.wang^
+||applemusicconnect.com^
+||applemusicfestival.com^
+||music.apple.com^
+||musickit.net^
+||wwwapplemusic.com^

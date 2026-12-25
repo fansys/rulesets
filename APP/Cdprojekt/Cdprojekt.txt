@@ -1,0 +1,11 @@
+! NAME: Cdprojekt
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 7
+||cdpred.services^
+||cdprojekt.com^
+||cdprojekt.red^
+||cdprojektred.com^
+||cyberpunk.net^
+||playgwent.com^
+||thewitcher.com^

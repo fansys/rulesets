@@ -1,0 +1,10 @@
+! NAME: Canva
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 6
+||affinity-beta.s3.amazonaws.com^
+||affinity-lessons.s3.amazonaws.com^
+||affinity.api.serifservices.com^
+||affinity.studio^
+||canva.com^
+||canvastatus.com^

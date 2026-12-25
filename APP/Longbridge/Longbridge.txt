@@ -1,0 +1,16 @@
+! NAME: Longbridge
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 12
+||lbctrl.com^
+||lbkrs.com^
+||longbridge.cloud^
+||longbridge.cn^
+||longbridge.com^
+||longbridge.global^
+||longbridge.hk^
+||longbridge.sg^
+||longbridgeapp.com^
+||longbridgehk.com^
+||longportapp.com^
+||wbrks.com^

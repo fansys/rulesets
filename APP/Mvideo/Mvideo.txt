@@ -1,0 +1,7 @@
+! NAME: Mvideo
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 3
+||mvideo.edna.io^
+||acmvid.com^
+||mvideo.ru^
