@@ -1,0 +1,7 @@
+# NAME: Faceit
+# TYPE: APP
+# UPDATED: 2026-12-25 23:37:57 UTC
+# TOTAL: 3
+HOST-SUFFIX,faceit-cdn.net
+HOST-SUFFIX,faceit.com
+HOST-SUFFIX,fce.gg

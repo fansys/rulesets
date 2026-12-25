@@ -1,0 +1,8 @@
+# NAME: Patreon
+# TYPE: APP
+# UPDATED: 2026-12-25 23:37:57 UTC
+# TOTAL: 4
+HOST,live-patreon-marketing.pantheonsite.io
+HOST-SUFFIX,patreon.com
+HOST-SUFFIX,patreoncommunity.com
+HOST-SUFFIX,patreonusercontent.com

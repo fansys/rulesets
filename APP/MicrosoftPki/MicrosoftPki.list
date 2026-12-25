@@ -1,0 +1,10 @@
+# NAME: MicrosoftPki
+# TYPE: APP
+# UPDATED: 2026-12-25 23:37:57 UTC
+# TOTAL: 6
+HOST,crl.microsoft.com
+HOST,mscrl.microsoft.com
+HOST,ocsp.microsoft.com
+HOST,oneocsp.microsoft.com
+HOST,www.microsoft.com
+HOST-SUFFIX,msocsp.com
