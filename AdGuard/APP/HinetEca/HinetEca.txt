@@ -1,0 +1,9 @@
+! NAME: HinetEca
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 5
+||eca.hinet.net^
+||gtlsca.nat.gov.tw^
+||pki.hinet.net^
+||publicca.hinet.net^
+||tls.hinet.net^

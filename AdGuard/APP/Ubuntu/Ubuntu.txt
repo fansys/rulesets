@@ -1,0 +1,8 @@
+! NAME: Ubuntu
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 4
+||ubuntu-touch.io^
+||ubuntu.com^
+||ubuntu.net^
+||ubuntuforums.org^

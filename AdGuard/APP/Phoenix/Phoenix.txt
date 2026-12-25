@@ -1,0 +1,10 @@
+! NAME: Phoenix
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 6
+||fengcx.com^
+||fengedu.com^
+||ifeng.com^
+||ifengimg.com^
+||ifengweekly.com^
+||phoenixcenter.cn^

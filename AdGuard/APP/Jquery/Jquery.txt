@@ -1,0 +1,7 @@
+! NAME: Jquery
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 3
+||jquery.com^
+||jquerymobile.com^
+||jqueryui.com^

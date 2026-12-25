@@ -1,0 +1,10 @@
+! NAME: Bethesda
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 6
+||beth.games^
+||bethesda.net^
+||bethesdagamestudios.com^
+||bethsoft.com^
+||doom.com^
+||elderscrolls.com^

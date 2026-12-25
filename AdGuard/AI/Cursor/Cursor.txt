@@ -1,0 +1,9 @@
+! NAME: Cursor
+! TYPE: AI
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 5
+||cursor-cdn.com^
+||cursor.com^
+||cursor.sh^
+||cursorapi.com^
+||cursorvm.com^

@@ -1,0 +1,13 @@
+! NAME: Protonmail
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 9
+||pm.me^
+||proton.me^
+||protonmail.ch^
+||protonmail.com^
+||protonstatus.com^
+||protontech.ch^
+||protonvpn.ch^
+||protonvpn.com^
+||protonweb.com^

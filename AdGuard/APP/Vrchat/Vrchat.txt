@@ -1,0 +1,7 @@
+! NAME: Vrchat
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 3
+||vrchat.cloud^
+||vrchat.com^
+||vrchat.net^

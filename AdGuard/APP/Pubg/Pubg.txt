@@ -1,0 +1,8 @@
+! NAME: Pubg
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 4
+||pubg1.battleye.com^
+||kraftonde.com^
+||playbattlegrounds.com^
+||pubg.com^

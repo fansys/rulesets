@@ -1,0 +1,16 @@
+# NAME: AppleMusic
+# TYPE: APP
+# UPDATED: 2026-12-25 23:37:57 UTC
+# TOTAL: 12
+HOST,amp-api-edge.media.apple.com
+HOST-SUFFIX,applemusic.berlin
+HOST-SUFFIX,applemusic.co
+HOST-SUFFIX,applemusic.com
+HOST-SUFFIX,applemusic.com.au
+HOST-SUFFIX,applemusic.hamburg
+HOST-SUFFIX,applemusic.wang
+HOST-SUFFIX,applemusicconnect.com
+HOST-SUFFIX,applemusicfestival.com
+HOST-SUFFIX,music.apple.com
+HOST-SUFFIX,musickit.net
+HOST-SUFFIX,wwwapplemusic.com

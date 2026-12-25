@@ -1,0 +1,13 @@
+! NAME: Yostar
+! TYPE: APP
+! UPDATED: 2026-12-25 23:37:57 UTC
+! TOTAL: 9
+||stargazer-games.com^
+||stellasora.global^
+||stellasora.jp^
+||yo-star.com^
+||yostar-pictures.co.jp^
+||yostar.cn^
+||yostar.co.jp^
+||yostar.net^
+||yostarplat.com^
