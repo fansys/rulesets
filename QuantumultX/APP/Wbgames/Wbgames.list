@@ -1,0 +1,10 @@
+# NAME: Wbgames
+# TYPE: APP
+# UPDATED: 2027-01-02 00:59:46 UTC
+# TOTAL: 6
+HOST,datarouter.apps.netherrealm.com
+HOST,wb-agora-hydra-file-storage-k1.s3.amazonaws.com
+HOST-SUFFIX,warnerbrosgames.com
+HOST-SUFFIX,wbagora.com
+HOST-SUFFIX,wbgames.com
+HOST-SUFFIX,wbinsights.com

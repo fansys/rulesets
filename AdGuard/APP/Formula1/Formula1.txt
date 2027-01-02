@@ -1,0 +1,7 @@
+! NAME: Formula1
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 3
+||f1.com^
+||f1tv.com^
+||formula1.com^

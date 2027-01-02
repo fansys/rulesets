@@ -1,0 +1,14 @@
+! NAME: CategoryContainer
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 10
+||azurecr.cn^
+||azurecr.io^
+||docker.io^
+||ecr.aws^
+||gcr.io^
+||ghcr.io^
+||mcr.microsoft.com^
+||quay.io^
+||registry.gitlab.com^
+||registry.k8s.io^

@@ -1,0 +1,10 @@
+! NAME: MicrosoftPki
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 6
+||crl.microsoft.com^
+||mscrl.microsoft.com^
+||ocsp.microsoft.com^
+||oneocsp.microsoft.com^
+||www.microsoft.com^
+||msocsp.com^

@@ -1,0 +1,7 @@
+# NAME: InternetArchive
+# TYPE: APP
+# UPDATED: 2027-01-02 00:59:46 UTC
+# TOTAL: 3
+HOST-SUFFIX,archive-it.org
+HOST-SUFFIX,archive.org
+HOST-SUFFIX,openlibrary.org

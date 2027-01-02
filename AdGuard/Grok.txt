@@ -1,0 +1,9 @@
+! NAME: Grok
+! TYPE: Aggregated
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 5
+||grok.com^
+||grok.x.com^
+||grokbot.com^
+||grokipedia.com^
+||x.ai^

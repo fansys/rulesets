@@ -1,0 +1,6 @@
+! NAME: Projectsekai
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 2
+||pjsekai.sega.jp^
+||sekai.colorfulpalette.org^

@@ -1,0 +1,17 @@
+! NAME: Midea
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 13
+||hualingdq.com.cn^
+||irsnp.com^
+||littleswan.com^
+||mdcdn.cn^
+||meizgd.com^
+||midea.cn^
+||midea.com^
+||midea.com.cn^
+||mideaepayuat.com^
+||msmartlife.cn^
+||msmartlife.com^
+||smartmidea.net^
+||xiaomaigui.com^

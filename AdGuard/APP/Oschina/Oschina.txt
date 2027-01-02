@@ -1,0 +1,10 @@
+! NAME: Oschina
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 6
+||gitee.com^
+||gitee.io^
+||giteeusercontent.com^
+||moark.com^
+||oschina.cn^
+||oschina.net^

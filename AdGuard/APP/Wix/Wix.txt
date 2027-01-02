@@ -1,0 +1,13 @@
+! NAME: Wix
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 9
+||editorx.com^
+||parastorage.com^
+||wix-code.com^
+||wix.com^
+||wixanswers.com^
+||wixapps.net^
+||wixmp.com^
+||wixsite.com^
+||wixstatic.com^

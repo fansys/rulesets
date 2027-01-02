@@ -1,0 +1,13 @@
+! NAME: Hoyoverse
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 9
+||genshinimpact.com^
+||honkaiimpact3.com^
+||honkaistarrail.com^
+||hoyo.link^
+||hoyolab.com^
+||hoyoverse.com^
+||n0vadesktop.com^
+||starrails.com^
+||zenlesszonezero.com^

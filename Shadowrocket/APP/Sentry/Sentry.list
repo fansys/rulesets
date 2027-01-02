@@ -1,0 +1,8 @@
+# NAME: Sentry
+# TYPE: APP
+# UPDATED: 2027-01-02 00:59:46 UTC
+# TOTAL: 4
+DOMAIN-SUFFIX,getsentry.com
+DOMAIN-SUFFIX,sentry-cdn.com
+DOMAIN-SUFFIX,sentry.dev
+DOMAIN-SUFFIX,sentry.io

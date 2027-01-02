@@ -1,0 +1,16 @@
+! NAME: Rostelecom
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 12
+||azbukainterneta.ru^
+||more.tv^
+||o7.com^
+||onlime.ru^
+||restream-media.net^
+||restream.ru^
+||rostelecom-rb.ru^
+||rostelecom.ru^
+||rt.ru^
+||wink.am^
+||wink.ru^
+||xn--e1aapchhekkk.xn--p1ai^

@@ -1,0 +1,12 @@
+# NAME: Metabrainz
+# TYPE: APP
+# UPDATED: 2027-01-02 00:59:46 UTC
+# TOTAL: 8
+HOST-SUFFIX,acousticbrainz.org
+HOST-SUFFIX,bookbrainz.org
+HOST-SUFFIX,coverartarchive.org
+HOST-SUFFIX,critiquebrainz.org
+HOST-SUFFIX,listenbrainz.org
+HOST-SUFFIX,messybrainz.org
+HOST-SUFFIX,metabrainz.org
+HOST-SUFFIX,musicbrainz.org

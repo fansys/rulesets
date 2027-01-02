@@ -1,0 +1,16 @@
+! NAME: Canonical
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 12
+||canonical.com^
+||launchpad.net^
+||launchpadcontent.net^
+||launchpadlibrarian.com^
+||launchpadlibrarian.net^
+||launchpadlibrarian.org^
+||snapcraft.io^
+||snapstore.io^
+||ubuntu-touch.io^
+||ubuntu.com^
+||ubuntu.net^
+||ubuntuforums.org^

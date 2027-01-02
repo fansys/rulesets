@@ -1,0 +1,8 @@
+! NAME: XiaomiIot
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 4
+||account.xiaomi.com^
+||cn-ha.mqtt.io.mi.com^
+||ha.api.io.mi.com^
+||miot-spec.org^

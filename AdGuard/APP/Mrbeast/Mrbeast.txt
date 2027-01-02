@@ -1,0 +1,12 @@
+! NAME: Mrbeast
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 8
+||beastgames.com^
+||beastphilanthropy.org^
+||feastables.com^
+||lunchly.com^
+||mrbeast.store^
+||mrbeastburger.com^
+||mrbeastjobs.com^
+||themostdangerousgames.com^

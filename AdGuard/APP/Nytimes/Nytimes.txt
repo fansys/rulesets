@@ -1,0 +1,13 @@
+! NAME: Nytimes
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 9
+||nyt.com^
+||nyt.net^
+||nytchina.com^
+||nytcn.me^
+||nytco.com^
+||nyti.ms^
+||nytimes.com^
+||nytstyle.com^
+||timestalks.com^

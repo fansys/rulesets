@@ -1,0 +1,12 @@
+! NAME: Headhunter
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 8
+||hh.by^
+||hh.kz^
+||hh.ru^
+||hhcdn.ru^
+||rabota.by^
+||setka.ru^
+||talantix.ru^
+||zarplata.ru^

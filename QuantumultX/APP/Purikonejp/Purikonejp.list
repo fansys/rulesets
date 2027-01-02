@@ -1,0 +1,8 @@
+# NAME: Purikonejp
+# TYPE: APP
+# UPDATED: 2027-01-02 00:59:46 UTC
+# TOTAL: 4
+HOST,prd-priconne-redive.akamaized.net
+HOST-SUFFIX,api-priconne-redive.cygames.jp
+HOST-SUFFIX,omotenashi.cygames.jp
+HOST-SUFFIX,priconne-redive.jp

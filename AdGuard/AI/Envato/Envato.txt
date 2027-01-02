@@ -1,0 +1,8 @@
+! NAME: Envato
+! TYPE: AI
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 4
+||envato-static.com^
+||envato.com^
+||envatousercontent.com^
+||themeforest.net^

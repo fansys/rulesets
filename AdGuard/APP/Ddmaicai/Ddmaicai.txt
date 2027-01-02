@@ -1,0 +1,13 @@
+! NAME: Ddmaicai
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 9
+||100.me^
+||ddcorp.net^
+||ddfresh.net^
+||ddimg.mobi^
+||ddmaicai.net^
+||ddmc.mobi^
+||dduser.mobi^
+||ddxq.mobi^
+||imaicai.mobi^
