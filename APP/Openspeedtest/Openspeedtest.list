@@ -1,0 +1,8 @@
+# NAME: Openspeedtest
+# TYPE: APP
+# UPDATED: 2027-01-02 00:59:46 UTC
+# TOTAL: 4
+HOST-SUFFIX,open.cachefly.net
+HOST-SUFFIX,openspeedtest.com
+HOST-SUFFIX,openspeedtest.in
+HOST-SUFFIX,openspeedtest.org

@@ -1,0 +1,8 @@
+# NAME: Lastfm
+# TYPE: APP
+# UPDATED: 2027-01-02 00:59:46 UTC
+# TOTAL: 4
+HOST,lastfm-img.freetls.fastly.net
+HOST,lastfm.freetls.fastly.net
+HOST,ws.audioscrobbler.com
+HOST-SUFFIX,last.fm
