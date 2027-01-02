@@ -1,0 +1,9 @@
+! NAME: Gitlab
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 5
+||gitlab-assets.oss-cn-hongkong.aliyuncs.com^
+||gitlab-static.net^
+||gitlab.com^
+||gitlab.io^
+||gitlab.net^

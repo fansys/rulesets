@@ -1,0 +1,11 @@
+! NAME: Archivetoday
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 7
+||archive.fo^
+||archive.is^
+||archive.li^
+||archive.md^
+||archive.ph^
+||archive.today^
+||archive.vn^

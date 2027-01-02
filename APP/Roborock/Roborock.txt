@@ -1,0 +1,15 @@
+! NAME: Roborock
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 11
+||roborock.cn^
+||roborock.com^
+||roborock.com.ru^
+||roborock.com.tw^
+||roborock.com.ua^
+||roborock.jp^
+||roborock.sg^
+||roborock.tw^
+||rockrobo.cn^
+||rockrobo.com^
+||rockrobo.net^

@@ -1,0 +1,16 @@
+! NAME: Greatfire
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 12
+||applecensorship.com^
+||freebrowser.org^
+||freewechat.com^
+||freeweibo.com^
+||freezhihu.org^
+||googlecensorship.org^
+||googleplaycensorship.com^
+||greatfire.org^
+||greatfirevpn.com^
+||manyvoices.news^
+||pao-pao.net^
+||wikiunblocked.org^

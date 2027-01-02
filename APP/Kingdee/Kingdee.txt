@@ -1,0 +1,18 @@
+! NAME: Kingdee
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 14
+||apusic.com^
+||bigdataxy.com^
+||cargeer.com^
+||guanyiyun.com^
+||jdy.com^
+||kdfpy.com^
+||kdzwy.com^
+||kingdee.com^
+||kingdeect.com^
+||kingdeepay.com^
+||wojiacloud.com^
+||yundeeiot.com^
+||yunzhijia.com^
+||zhihuiji.cn^

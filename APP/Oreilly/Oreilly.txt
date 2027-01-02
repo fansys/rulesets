@@ -1,0 +1,10 @@
+! NAME: Oreilly
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 6
+||oreil.ly^
+||oreilly.com^
+||oreilly.com.cn^
+||oreilly.review^
+||oreillystatic.com^
+||orl.ly^

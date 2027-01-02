@@ -1,0 +1,6 @@
+! NAME: Kubakuba
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 2
+||kubakuba.global^
+||kubakuba1996.com^

@@ -1,0 +1,17 @@
+! NAME: MtsRu
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 13
+||dbo-dengi.online^
+||kion.ru^
+||mgts.ru^
+||mts-link.ru^
+||mts-ws.net^
+||mts.ru^
+||mtsbank.ru^
+||mtsdengi.ru^
+||mtsmedia.ru^
+||mymts.ru^
+||on-media.ru^
+||spd-mgts.ru^
+||tvoyodbo.online^

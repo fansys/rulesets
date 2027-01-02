@@ -1,0 +1,9 @@
+! NAME: XiaomiAi
+! TYPE: AI
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 5
+||miaibox.com^
+||mimo.mi.com^
+||mimo.xiaomi.com^
+||xiaoaiassist.com^
+||xiaomimimo.com^

@@ -1,0 +1,6 @@
+! NAME: Z3xTeam
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 2
+||easy-jtag.com^
+||z3x-team.com^

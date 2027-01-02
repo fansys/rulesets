@@ -1,0 +1,8 @@
+! NAME: Purikonejp
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 4
+||prd-priconne-redive.akamaized.net^
+||api-priconne-redive.cygames.jp^
+||omotenashi.cygames.jp^
+||priconne-redive.jp^

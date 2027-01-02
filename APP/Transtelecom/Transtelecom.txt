@@ -1,0 +1,12 @@
+! NAME: Transtelecom
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 8
+||baikal-ttk.ru^
+||kttk.ru^
+||myttk.ru^
+||sakhttk.ru^
+||ttc-net.ru^
+||ttk.ru^
+||ttkdv.ru^
+||zsttk.net^

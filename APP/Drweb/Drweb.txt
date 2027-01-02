@@ -1,0 +1,16 @@
+! NAME: Drweb
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 12
+||drweb-av.de^
+||drweb-av.es^
+||drweb-av.it^
+||drweb-av.pl^
+||drweb.by^
+||drweb.cn^
+||drweb.co.jp^
+||drweb.com^
+||drweb.fr^
+||drweb.kz^
+||drweb.ru^
+||drweb.uz^

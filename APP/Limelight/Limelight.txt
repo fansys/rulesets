@@ -1,0 +1,12 @@
+! NAME: Limelight
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 8
+||delvenetworks.com^
+||limelight.com^
+||lldns.net^
+||llnw-trials.com^
+||llnw.com^
+||llnw.net^
+||llnwd.net^
+||llnwi.net^

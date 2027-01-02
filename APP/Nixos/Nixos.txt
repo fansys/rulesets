@@ -1,0 +1,17 @@
+! NAME: Nixos
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 13
+||nix-community.github.io^
+||builtwithnix.org^
+||cachix.org^
+||mynixos.com^
+||nix-community.org^
+||nix.dev^
+||nix.store^
+||nixcon.org^
+||nixcon2017.org^
+||nixlang.com^
+||nixos.org^
+||nixos.wiki^
+||nixpkgs.org^

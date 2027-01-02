@@ -1,0 +1,13 @@
+! NAME: Xinhua
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 9
+||cnfin.com^
+||mcndata.cn^
+||news.cn^
+||newscdn.cn^
+||newsimg.cn^
+||shuwen.com^
+||xinhuanet.com^
+||xinhuaxmt.com^
+||xinhuazhiyun.com^

@@ -1,0 +1,9 @@
+! NAME: Gannett
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 5
+||gannett-cdn.com^
+||gannett.com^
+||gannettdigital.com^
+||usatoday.com^
+||usatodaynetworkservice.com^

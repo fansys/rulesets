@@ -1,0 +1,10 @@
+! NAME: Starplus
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 6
+||star.api.edge.bamgrid.com^
+||star.connections.edge.bamgrid.com^
+||star.content.edge.bamgrid.com^
+||star.playback.edge.bamgrid.com^
+||starott.com^
+||starplus.com^

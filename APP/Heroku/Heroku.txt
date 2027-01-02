@@ -1,0 +1,16 @@
+! NAME: Heroku
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 12
+||codei.sh^
+||codeish.co^
+||codeish.io^
+||heroku-app.com^
+||heroku-charge.com^
+||heroku.co^
+||heroku.com^
+||heroku.me^
+||herokuapp.com^
+||herokucdn.com^
+||herokucharge.com^
+||herokussl.com^

@@ -1,0 +1,17 @@
+! NAME: Gaijin
+! TYPE: APP
+! UPDATED: 2027-01-02 00:59:46 UTC
+! TOTAL: 13
+||acesofthunder.net^
+||activematter.game^
+||artstorm.com^
+||crossout.net^
+||crsed.net^
+||cubicodyssey.game^
+||enlisted.net^
+||gaijin.net^
+||gaijinent.com^
+||modernwarships.com^
+||star-conflict.com^
+||warthunder.com^
+||wtmobile.com^
